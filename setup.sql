@@ -6,16 +6,30 @@ create table if not exists public.universities (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   city text not null,
+  region text not null default '',
   country text not null default 'Germany',
   description text not null,
   programs text not null default '',
   tuition text not null default '',
+  semester_fee text not null default '',
   deadline text not null default '',
+  qs_ranking text not null default '',
+  qs_ranking_year text not null default '',
+  additional_information text not null default '',
   official_url text not null,
   application_url text not null default '',
   created_at timestamptz not null default now(),
   constraint universities_name_city_unique unique (name, city)
 );
+
+alter table public.universities
+  add column if not exists semester_fee text not null default '';
+
+alter table public.universities
+  add column if not exists region text not null default '',
+  add column if not exists qs_ranking text not null default '',
+  add column if not exists qs_ranking_year text not null default '',
+  add column if not exists additional_information text not null default '';
 
 create table if not exists public.university_admins (
   user_id uuid primary key references auth.users (id) on delete cascade,
@@ -54,24 +68,78 @@ as $$
       ' ',
       university.name,
       university.city,
+      university.region,
       university.country,
       university.programs,
-      university.description
+      university.description,
+      university.tuition,
+      university.semester_fee,
+      university.qs_ranking,
+      university.qs_ranking_year,
+      university.additional_information
+    ) ilike '%' || left(btrim(coalesce(search_term, '')), 120) || '%'
+  order by university.name, university.city;
+$$;
+
+drop function if exists public.search_public_universities(text);
+create or replace function public.search_public_universities(search_term text default '')
+returns table (
+  name text,
+  city text,
+  region text,
+  country text,
+  programs text,
+  tuition text,
+  semester_fee text,
+  deadline text,
+  qs_ranking text,
+  qs_ranking_year text,
+  additional_information text,
+  official_url text
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select university.name, university.city, university.region, university.country,
+         university.programs, university.tuition, university.semester_fee, university.deadline,
+         university.qs_ranking, university.qs_ranking_year, university.additional_information,
+         university.official_url
+  from public.universities as university
+  where nullif(btrim(coalesce(search_term, '')), '') is null
+    or concat_ws(
+      ' ',
+      university.name,
+      university.city,
+      university.region,
+      university.country,
+      university.programs,
+      university.tuition,
+      university.semester_fee,
+      university.deadline,
+      university.qs_ranking,
+      university.qs_ranking_year,
+      university.additional_information
     ) ilike '%' || left(btrim(coalesce(search_term, '')), 120) || '%'
   order by university.name, university.city;
 $$;
 
 revoke all on function public.search_universities(text) from public;
+revoke all on function public.search_universities(text) from anon;
 grant execute on function public.search_universities(text) to authenticated;
+revoke all on function public.search_public_universities(text) from public, anon, authenticated;
+grant execute on function public.search_public_universities(text) to anon;
 revoke all on public.universities from anon, public;
 revoke all on public.university_admins from anon, public;
 grant select, insert, update, delete on public.universities to authenticated;
 grant select, insert, delete on public.university_admins to authenticated;
 
 drop policy if exists "Signed-in users can view universities" on public.universities;
+drop policy if exists "Anyone can view universities" on public.universities;
 create policy "Signed-in users can view universities"
   on public.universities for select to authenticated
-  using (auth.uid() is not null);
+  using (true);
 
 drop policy if exists "Admins can add universities" on public.universities;
 create policy "Admins can add universities"
@@ -105,108 +173,182 @@ create policy "Admins can remove administrators"
   using (public.is_university_admin());
 
 insert into public.universities
-  (name, city, country, description, programs, tuition, deadline, official_url, application_url)
+  (name, city, region, country, description, programs, semester_fee, official_url)
 values
+  (
+    'Technical University of Munich',
+    'Munich',
+    'Bavaria',
+    'Germany',
+    'Public university with study areas including engineering and natural sciences.',
+    'Engineering, natural sciences',
+    'EUR140-160',
+    'https://www.tum.de/en/'
+  ),
+  (
+    'Ludwig Maximilian University (LMU) Munich',
+    'Munich',
+    'Bavaria',
+    'Germany',
+    'Public university with study areas including medicine, humanities, and law.',
+    'Medicine, humanities, law',
+    'EUR140-160',
+    'https://www.lmu.de/en/'
+  ),
   (
     'RWTH Aachen University',
     'Aachen',
+    'North Rhine-Westphalia',
     'Germany',
-    'Sample profile: a technical university with a broad range of engineering and science programs. Check the official university site for current course information.',
-    'Engineering, natural sciences, computer science',
-    'Fees and contributions vary. Verify current costs with the university.',
-    'Deadlines depend on the program and applicant. Check the official program page.',
-    'https://www.rwth-aachen.de/',
-    'https://www.rwth-aachen.de/go/id/a/?lidx=1'
+    'Public university with study areas including engineering and technology.',
+    'Engineering, technology',
+    'EUR300-350',
+    'https://www.rwth-aachen.de/'
+  ),
+  (
+    'University of Cologne',
+    'Cologne',
+    'North Rhine-Westphalia',
+    'Germany',
+    'Public university with study areas including economics, law, and medicine.',
+    'Economics, law, medicine',
+    'EUR280-320',
+    'https://www.uni-koeln.de/en/'
+  ),
+  (
+    'University of Bonn',
+    'Bonn',
+    'North Rhine-Westphalia',
+    'Germany',
+    'Public university with study areas including sciences and humanities.',
+    'Sciences, humanities',
+    'EUR300-320',
+    'https://www.uni-bonn.de/en'
   ),
   (
     'TU Berlin',
     'Berlin',
+    'Berlin',
     'Germany',
-    'Sample profile: a technical university in Berlin offering programs across engineering, computing, and natural sciences.',
-    'Engineering, computer science, natural sciences',
-    'Fees and contributions vary. Verify current costs with the university.',
-    'Deadlines depend on the program and applicant. Check the official program page.',
-    'https://www.tu.berlin/',
-    'https://www.tu.berlin/en/studying'
+    'Public technical university with study areas including engineering and computer science.',
+    'Engineering, computer science',
+    'EUR300-320',
+    'https://www.tu.berlin/en/'
   ),
   (
-    'University of Stuttgart',
-    'Stuttgart',
+    'Free University of Berlin',
+    'Berlin',
+    'Berlin',
     'Germany',
-    'Sample profile: a research university with a range of technical and interdisciplinary study options.',
-    'Engineering, architecture, natural sciences',
-    'Fees and contributions vary. Verify current costs with the university.',
-    'Deadlines depend on the program and applicant. Check the official program page.',
-    'https://www.uni-stuttgart.de/en/',
-    'https://www.uni-stuttgart.de/en/study/application/'
+    'Public university with study areas including humanities and social sciences.',
+    'Humanities, social sciences',
+    'EUR300-320',
+    'https://www.fu-berlin.de/en/'
   ),
   (
-    'Technical University of Munich',
-    'Munich',
+    'Humboldt University of Berlin',
+    'Berlin',
+    'Berlin',
     'Germany',
-    'Sample profile: a research university with study options in engineering, computing, natural sciences, and other fields. Check each program page for admissions requirements.',
-    'Engineering, computer science, natural sciences, management',
-    'Tuition and semester contributions depend on the program and applicant. Verify current costs with the university.',
-    'Deadlines depend on the program and applicant. Check the official program page.',
-    'https://www.tum.de/en/',
-    'https://www.tum.de/en/studies'
+    'Public university offering nearly 200 degree fields.',
+    'Nearly 200 degree fields',
+    'EUR300-320',
+    'https://www.hu-berlin.de/en'
   ),
   (
-    'Karlsruhe Institute of Technology',
-    'Karlsruhe',
+    'University of Hamburg',
+    'Hamburg',
+    'Hamburg',
     'Germany',
-    'Sample profile: a research university with programs spanning engineering, information technology, and natural sciences.',
-    'Engineering, computer science, natural sciences',
-    'Fees and contributions depend on the program and applicant. Verify current costs with the university.',
-    'Deadlines depend on the program and applicant. Check the official program page.',
-    'https://www.kit.edu/english/',
-    'https://www.kit.edu/english/study.php'
+    'Public university with study areas including economics, business, and data science.',
+    'Economics, business, data science',
+    'EUR310-340',
+    'https://www.uni-hamburg.de/en.html'
   ),
   (
-    'TU Darmstadt',
-    'Darmstadt',
+    'University of Goettingen',
+    'Göttingen',
+    'Lower Saxony',
     'Germany',
-    'Sample profile: a technical university with a broad range of engineering, computing, and natural-science programs.',
-    'Engineering, computer science, natural sciences, architecture',
-    'Fees and semester contributions vary. Verify current costs with the university.',
-    'Deadlines depend on the program and applicant. Check the official program page.',
-    'https://www.tu-darmstadt.de/index.en.jsp',
-    'https://www.tu-darmstadt.de/studieren/index.en.jsp'
-  ),
-  (
-    'TU Dresden',
-    'Dresden',
-    'Germany',
-    'Sample profile: a research university offering technical and interdisciplinary programs across multiple faculties.',
-    'Engineering, computer science, natural sciences, transport',
-    'Fees and semester contributions vary. Verify current costs with the university.',
-    'Deadlines depend on the program and applicant. Check the official program page.',
-    'https://tu-dresden.de/?set_language=en',
-    'https://tu-dresden.de/studium?set_language=en'
+    'Public university with study areas including sciences and humanities.',
+    'Sciences, humanities',
+    'EUR390-420',
+    'https://www.uni-goettingen.de/en/'
   ),
   (
     'Leibniz University Hannover',
     'Hannover',
+    'Lower Saxony',
     'Germany',
-    'Sample profile: a research university with study options in engineering, architecture, natural sciences, and related fields.',
-    'Engineering, architecture, natural sciences, computer science',
-    'Fees and semester contributions vary. Verify current costs with the university.',
-    'Deadlines depend on the program and applicant. Check the official program page.',
-    'https://www.uni-hannover.de/en/',
-    'https://www.uni-hannover.de/en/studium'
+    'Public university with study areas including engineering and natural sciences.',
+    'Engineering, natural sciences',
+    'EUR390-420',
+    'https://www.uni-hannover.de/en/'
   ),
   (
-    'Friedrich-Alexander University Erlangen-Nürnberg',
-    'Erlangen',
+    'TU Dresden',
+    'Dresden',
+    'Saxony',
     'Germany',
-    'Sample profile: a research university with programs in engineering, technology, natural sciences, and other disciplines.',
-    'Engineering, computer science, natural sciences, medicine',
-    'Fees and semester contributions vary. Verify current costs with the university.',
-    'Deadlines depend on the program and applicant. Check the official program page.',
-    'https://www.fau.eu/',
-    'https://www.fau.eu/education/'
+    'Public university with study areas including engineering and sciences.',
+    'Engineering, sciences',
+    'EUR260-300',
+    'https://tu-dresden.de/?set_language=en'
+  ),
+  (
+    'University of Leipzig',
+    'Leipzig',
+    'Saxony',
+    'Germany',
+    'Public university offering a wide range of fields.',
+    'Wide range of fields',
+    'EUR230-260',
+    'https://www.uni-leipzig.de/en'
+  ),
+  (
+    'Ruhr University Bochum',
+    'Bochum',
+    'North Rhine-Westphalia',
+    'Germany',
+    'Public university offering engineering, sciences, and humanities.',
+    'Engineering, sciences, humanities',
+    'EUR300-320',
+    'https://www.ruhr-uni-bochum.de/en'
+  ),
+  (
+    'Johannes Gutenberg University Mainz',
+    'Mainz',
+    'Rhineland-Palatinate',
+    'Germany',
+    'Public university with study areas including humanities and sciences.',
+    'Humanities, sciences',
+    'EUR300-320',
+    'https://www.uni-mainz.de/eng/'
+  ),
+  (
+    'University of Bremen',
+    'Bremen',
+    'Bremen',
+    'Germany',
+    'Public university offering sciences and engineering.',
+    'Sciences, engineering',
+    'EUR350-400',
+    'https://www.uni-bremen.de/en'
+  ),
+  (
+    'Kiel University',
+    'Kiel',
+    'Schleswig-Holstein',
+    'Germany',
+    'Public university with study areas including sciences and medicine.',
+    'Sciences, medicine',
+    'EUR170-200',
+    'https://www.uni-kiel.de/en/'
   )
-on conflict (name, city) do nothing;
+on conflict (name, city) do update
+set region = excluded.region,
+    programs = excluded.programs,
+    semester_fee = excluded.semester_fee;
 
 -- After creating and confirming your account, replace the email below and
 -- run this statement in the SQL Editor to make your account an administrator.
