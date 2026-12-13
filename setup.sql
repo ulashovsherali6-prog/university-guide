@@ -95,7 +95,9 @@ returns table (
   qs_ranking text,
   qs_ranking_year text,
   additional_information text,
-  official_url text
+  official_url text,
+  application_url text,
+  description text
 )
 language sql
 stable
@@ -105,7 +107,7 @@ as $$
   select university.name, university.city, university.region, university.country,
          university.programs, university.tuition, university.semester_fee, university.deadline,
          university.qs_ranking, university.qs_ranking_year, university.additional_information,
-         university.official_url
+         university.official_url, university.application_url, university.description
   from public.universities as university
   where nullif(btrim(coalesce(search_term, '')), '') is null
     or concat_ws(
@@ -120,7 +122,10 @@ as $$
       university.deadline,
       university.qs_ranking,
       university.qs_ranking_year,
-      university.additional_information
+      university.additional_information,
+      university.description,
+      university.official_url,
+      university.application_url
     ) ilike '%' || left(btrim(coalesce(search_term, '')), 120) || '%'
   order by university.name, university.city;
 $$;
