@@ -1,8 +1,8 @@
 # University Guide
 
-A multilingual university directory for prospective students. The site supports
-English, Uzbek, and Russian, account sign-in, university search, and
-administrator-only university entry.
+A multilingual university directory for prospective students. All university
+profile information is public and the site supports English, Uzbek, and Russian.
+Accounts are optional; only administrators can publish university entries.
 
 ## Publish with GitHub Pages
 
@@ -13,9 +13,20 @@ administrator-only university entry.
 
 ## Configure Supabase
 
-Run `setup.sql` in the Supabase SQL Editor. After creating and confirming your
-account, use the administrator bootstrap statement at the end of `setup.sql`
-with your account email.
+Run `setup.sql` in the Supabase SQL Editor (rerun it after updates to apply
+schema changes). It seeds the German universities and details from the starter
+list, including regions, subject areas, and the semester-fee ranges provided.
+Verify fee amounts with each university since they can change. Visitors can
+read the full profiles without signing in. The **Account** menu in the top
+right offers sign-in and account creation. The administrator form lets
+administrators add universities and optionally enter QS rankings, ranking
+years, and additional information.
+After creating and confirming your account, use the
+administrator bootstrap statement at the end of `setup.sql` with your account
+email. The script adds the `region`, `semester_fee`, ranking, and
+additional-information columns and updates the anonymous search function to
+return full university profiles and official/application links. Changes remain
+restricted to administrators.
 
 In **Authentication → URL Configuration**, set the Site URL to the GitHub Pages
 address above and add that same address ending in `index.html` to Redirect URLs.
