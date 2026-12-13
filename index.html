@@ -31,6 +31,7 @@
     button, a { -webkit-tap-highlight-color: transparent; }
     a { color: var(--blue); }
     .topbar {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -42,6 +43,25 @@
     .brand { color: #173a4b; font-size: 17px; font-weight: 750; text-decoration: none; }
     .topbar-note { color: var(--muted); font-size: 13px; }
     .topbar-tools { display: flex; align-items: center; gap: 16px; }
+    .account-menu { position: relative; }
+    .account-toggle { min-height: 38px; padding: 6px 12px; }
+    .account-panel {
+      position: absolute;
+      z-index: 5;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(390px, calc(100vw - 28px));
+      padding: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgb(22 53 68 / 16%);
+    }
+    .account-panel h2 { margin-bottom: 6px; }
+    .account-panel > p { margin: 0; color: var(--muted); font-size: 14px; }
+    .account-modes { display: flex; gap: 8px; margin: 16px 0; }
+    .account-modes button { flex: 1; }
+    .account-modes button[aria-pressed="true"] { color: #fff; background: var(--blue); }
     .language-picker { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
     .language-picker select { min-height: 38px; padding: 6px 28px 6px 10px; color: #172b3a; background: #fff; border: 1px solid #bdcbd2; border-radius: 7px; }
     main { width: min(100% - 40px, 1000px); margin: 0 auto; padding: 48px 0 72px; }
@@ -106,19 +126,28 @@
     .university-card .description { margin: 0 0 12px; line-height: 1.55; }
     .university-card dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 7px 10px; margin: 0; font-size: 13px; }
     .university-card dt { color: var(--muted); font-weight: 650; }
-    .university-card dd { margin: 0; overflow-wrap: anywhere; }
+    .university-card dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
     .university-card .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 15px; font-size: 14px; font-weight: 650; }
     .empty { grid-column: 1 / -1; margin: 0; padding: 20px; border: 1px dashed #bdcbd2; border-radius: 8px; color: var(--muted); text-align: center; }
     footer { padding: 22px 20px; color: var(--muted); text-align: center; font-size: 13px; }
     @media (max-width: 640px) {
       .topbar { padding: 15px 20px; }
       .topbar-note { display: none; }
+      .topbar-tools { gap: 6px; }
+      .language-picker span { display: none; }
+      .language-picker select { max-width: 92px; padding: 6px; }
+      .account-toggle { padding-right: 8px; padding-left: 8px; }
       main { width: min(100% - 28px, 1000px); padding-top: 32px; }
       .panel { padding: 18px; }
       .form-grid, .results { grid-template-columns: 1fr; }
       .search-row { align-items: stretch; flex-direction: column; }
       .account-status { align-items: flex-start; flex-direction: column; }
       .university-card dl { grid-template-columns: 78px minmax(0, 1fr); }
+    }
+    @media (max-width: 400px) {
+      .topbar { gap: 8px; padding-right: 14px; padding-left: 14px; }
+      .brand { font-size: 15px; }
+      .account-panel { right: -14px; }
     }
   </style>
 </head>
@@ -135,6 +164,51 @@
           <option value="ru">Русский</option>
         </select>
       </label>
+      <div class="account-menu">
+        <button id="accountToggle" class="account-toggle secondary" type="button" aria-expanded="false" aria-controls="accountPanel" data-i18n="account">Account</button>
+        <section id="accountPanel" class="account-panel hidden" aria-labelledby="accountHeading">
+          <div id="loggedOut">
+            <h2 id="accountHeading" data-i18n="account">Your account</h2>
+            <p data-i18n="accountHint">Sign in or create an account. University information is public.</p>
+            <div class="account-modes" role="group" aria-label="Account options">
+              <button id="showLogInButton" class="secondary" type="button" data-i18n="logIn">Log in</button>
+              <button id="showSignUpButton" class="secondary" type="button" data-i18n="createAccount">Create account</button>
+            </div>
+            <form id="authForm">
+              <div id="nameFields" class="form-grid hidden">
+                <div class="field">
+                  <label for="firstName" data-i18n="firstName">First name</label>
+                  <input id="firstName" name="firstName" autocomplete="given-name" required>
+                </div>
+                <div class="field">
+                  <label for="lastName" data-i18n="lastName">Last name</label>
+                  <input id="lastName" name="lastName" autocomplete="family-name" required>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="email" data-i18n="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field full">
+                  <label for="password" data-i18n="passwordLabel">Password (at least 6 characters)</label>
+                  <input id="password" name="password" type="password" minlength="6" autocomplete="current-password" required>
+                </div>
+              </div>
+              <div class="actions">
+                <button id="signUpButton" class="hidden" type="button" data-i18n="createAccount">Create account</button>
+                <button id="logInButton" type="button" data-i18n="logIn">Log in</button>
+                <button id="resendConfirmationButton" class="secondary" type="button" data-i18n="resendConfirmation">Resend confirmation email</button>
+              </div>
+            </form>
+          </div>
+          <div id="loggedIn" class="account-status hidden">
+            <p><span data-i18n="signedInAs">Signed in as</span> <strong id="userName"></strong></p>
+            <button id="logOutButton" class="secondary" type="button" data-i18n="logOut">Log out</button>
+          </div>
+          <p id="authMsg" class="notice hidden" role="status" aria-live="polite"></p>
+        </section>
+      </div>
     </div>
   </header>
 
@@ -145,46 +219,7 @@
       <p class="intro" data-i18n="intro">Search university profiles, compare key application information, and follow official links for the latest requirements.</p>
     </section>
 
-    <section class="panel" aria-labelledby="accountHeading">
-      <div class="panel-heading">
-        <h2 id="accountHeading" data-i18n="account">Your account</h2>
-        <p data-i18n="accountHint">Sign in to search the university directory.</p>
-      </div>
-      <div id="loggedOut">
-        <form id="authForm">
-          <div class="form-grid">
-            <div class="field">
-              <label for="firstName" data-i18n="firstName">First name</label>
-              <input id="firstName" name="firstName" autocomplete="given-name" required>
-            </div>
-            <div class="field">
-              <label for="lastName" data-i18n="lastName">Last name</label>
-              <input id="lastName" name="lastName" autocomplete="family-name" required>
-            </div>
-            <div class="field">
-              <label for="email" data-i18n="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <div class="field">
-              <label for="password" data-i18n="passwordLabel">Password (at least 6 characters)</label>
-              <input id="password" name="password" type="password" minlength="6" autocomplete="current-password" required>
-            </div>
-          </div>
-          <div class="actions">
-            <button id="signUpButton" type="button" data-i18n="createAccount">Create account</button>
-            <button id="logInButton" class="secondary" type="button" data-i18n="logIn">Log in</button>
-            <button id="resendConfirmationButton" class="secondary" type="button" data-i18n="resendConfirmation">Resend confirmation email</button>
-          </div>
-        </form>
-      </div>
-      <div id="loggedIn" class="account-status hidden">
-        <p><span data-i18n="signedInAs">Signed in as</span> <strong id="userName"></strong></p>
-        <button id="logOutButton" class="secondary" type="button" data-i18n="logOut">Log out</button>
-      </div>
-      <p id="authMsg" class="notice" role="status" aria-live="polite"></p>
-    </section>
-
-    <div id="universityArea" class="hidden">
+    <div id="universityArea">
       <section id="adminPanel" class="panel hidden" aria-labelledby="adminHeading">
         <div class="panel-heading">
           <h2 id="adminHeading" data-i18n="addUniversity">Add a university</h2>
@@ -201,6 +236,10 @@
               <input id="city" name="city" maxlength="100" required>
             </div>
             <div class="field">
+              <label for="region" data-i18n="region">State / region</label>
+              <input id="region" name="region" maxlength="150">
+            </div>
+            <div class="field">
               <label for="country" data-i18n="country">Country</label>
               <input id="country" name="country" value="Germany" maxlength="100" required>
             </div>
@@ -213,8 +252,20 @@
               <input id="tuition" name="tuition" maxlength="500" data-i18n-placeholder="tuitionPlaceholder" placeholder="Include a note to verify current fees">
             </div>
             <div class="field">
+              <label for="semesterFee" data-i18n="semesterFee">Fee per semester</label>
+              <input id="semesterFee" name="semester_fee" maxlength="500" data-i18n-placeholder="semesterFeePlaceholder" placeholder="e.g. €150 per semester">
+            </div>
+            <div class="field">
               <label for="deadline" data-i18n="deadline">Application deadline</label>
               <input id="deadline" name="deadline" maxlength="300" data-i18n-placeholder="deadlinePlaceholder" placeholder="Use program-specific dates where possible">
+            </div>
+            <div class="field">
+              <label for="qsRanking" data-i18n="qsRanking">QS World University Ranking</label>
+              <input id="qsRanking" name="qs_ranking" maxlength="100" data-i18n-placeholder="qsRankingPlaceholder" placeholder="e.g. 951-1000">
+            </div>
+            <div class="field">
+              <label for="qsRankingYear" data-i18n="qsRankingYear">QS ranking year</label>
+              <input id="qsRankingYear" name="qs_ranking_year" maxlength="20" data-i18n-placeholder="qsRankingYearPlaceholder" placeholder="e.g. 2025">
             </div>
             <div class="field">
               <label for="officialUrl" data-i18n="officialSite">Official university website</label>
@@ -228,6 +279,10 @@
               <label for="description" data-i18n="aboutUniversity">About the university</label>
               <textarea id="description" name="description" maxlength="3000" required></textarea>
             </div>
+            <div class="field full">
+              <label for="additionalInformation" data-i18n="additionalInformation">Additional information</label>
+              <textarea id="additionalInformation" name="additional_information" maxlength="5000" data-i18n-placeholder="additionalInformationPlaceholder" placeholder="e.g. student population, language requirements, scholarships, or other useful details"></textarea>
+            </div>
           </div>
           <div class="actions">
             <button id="saveUniversityButton" type="submit" data-i18n="saveUniversity">Save university</button>
@@ -239,7 +294,7 @@
       <section id="universities" class="panel" aria-labelledby="searchHeading">
         <div class="panel-heading">
           <h2 id="searchHeading" data-i18n="searchUniversities">Search universities</h2>
-          <p data-i18n="searchHint">Search by university, city, country, or subject area.</p>
+          <p data-i18n="searchHint">Search by university, city, fees, or deadline.</p>
         </div>
         <form id="searchForm" class="search-row">
           <label class="hidden" for="query" data-i18n="searchLabel">University search</label>
@@ -268,22 +323,29 @@
         brand: "University Guide", headerNote: "Explore study options in Germany", language: "Language",
         eyebrow: "Plan your next step", pageTitle: "Find a university that fits your plans.",
         intro: "Search university profiles, compare key application information, and follow official links for the latest requirements.",
-        account: "Your account", accountHint: "Sign in to search the university directory.",
+        account: "Account", accountHint: "Sign in or create an account. University information is public.",
         firstName: "First name", lastName: "Last name", email: "Email", passwordLabel: "Password (at least 6 characters)",
         createAccount: "Create account", logIn: "Log in", resendConfirmation: "Resend confirmation email",
         signedInAs: "Signed in as", logOut: "Log out", addUniversity: "Add a university",
         adminHint: "Only accounts added as administrators can publish directory entries.",
-        universityName: "University name", city: "City", country: "Country",
+        universityName: "University name", city: "City", region: "State / region", country: "Country",
         programs: "Programs or subject areas", programPlaceholder: "e.g. Computer science, engineering",
         tuition: "Tuition and fees", tuitionPlaceholder: "Include a note to verify current fees",
+        semesterFee: "Fee per semester", semesterFeePlaceholder: "e.g. €150 per semester",
         deadline: "Application deadline", deadlinePlaceholder: "Use program-specific dates where possible",
+        qsRanking: "QS World University Ranking", qsRankingPlaceholder: "e.g. 951-1000",
+        qsRankingYear: "QS ranking year", qsRankingYearPlaceholder: "e.g. 2025",
         officialSite: "Official university website", applicationLink: "Application information link",
         aboutUniversity: "About the university", saveUniversity: "Save university",
-        searchUniversities: "Search universities", searchHint: "Search by university, city, country, or subject area.",
+        additionalInformation: "Additional information",
+        additionalInformationPlaceholder: "e.g. student population, language requirements, scholarships, or other useful details",
+        searchUniversities: "Search universities", searchHint: "Search by university, city, fees, or deadline.",
         searchLabel: "University search", queryPlaceholder: "Try “Berlin” or “engineering”", searchButton: "Search",
         footer: "Application details can change. Confirm deadlines, fees, and requirements with each university.",
-        programsDetail: "Programs", tuitionDetail: "Tuition", deadlineDetail: "Deadline",
-        officialWebsite: "Official website", applicationInformation: "Application information",
+        programsDetail: "Programs", tuitionDetail: "Tuition", semesterFeeDetail: "Fee per semester", deadlineDetail: "Deadline",
+        qsRankingDetail: "QS ranking", qsRankingYearDetail: "QS ranking year",
+        additionalInformationDetail: "Additional information",
+        officialWebsite: "Official website", applicationInformation: "Application information", notProvided: "Not provided",
         noResults: "No universities matched that search. Try another name, city, or subject.",
         loading: "Loading university information...", universityCountOne: "university found.", universityCountMany: "universities found.",
         searchError: "Could not load universities: {error}", accountRoleError: "Signed in, but administrator status could not be loaded: {error}",
@@ -302,22 +364,29 @@
         brand: "Universitetlar qo‘llanmasi", headerNote: "Germaniyada ta’lim imkoniyatlarini o‘rganing", language: "Til",
         eyebrow: "Keyingi qadamingizni rejalashtiring", pageTitle: "Rejalaringizga mos universitetni toping.",
         intro: "Universitetlar haqidagi ma’lumotlarni qidiring, ariza topshirish shartlarini solishtiring va eng yangi ma’lumotlar uchun rasmiy havolalardan foydalaning.",
-        account: "Hisobingiz", accountHint: "Universitetlar ro‘yxatini qidirish uchun tizimga kiring.",
+        account: "Hisob", accountHint: "Universitetlar haqidagi ma’lumotlar hammaga ochiq. Hisobga kiring yoki yangi hisob yarating.",
         firstName: "Ism", lastName: "Familiya", email: "Elektron pochta", passwordLabel: "Parol (kamida 6 ta belgi)",
         createAccount: "Hisob yaratish", logIn: "Kirish", resendConfirmation: "Tasdiqlash xatini qayta yuborish",
         signedInAs: "Tizimga kirgan foydalanuvchi:", logOut: "Chiqish", addUniversity: "Universitet qo‘shish",
         adminHint: "Ro‘yxatga universitet qo‘shish faqat administratorlarga ruxsat etiladi.",
-        universityName: "Universitet nomi", city: "Shahar", country: "Mamlakat",
+        universityName: "Universitet nomi", city: "Shahar", region: "Shtat / hudud", country: "Mamlakat",
         programs: "Yo‘nalishlar yoki fan sohalari", programPlaceholder: "Masalan: kompyuter fanlari, muhandislik",
         tuition: "O‘qish va boshqa to‘lovlar", tuitionPlaceholder: "Joriy to‘lovlarni tekshirish kerakligini yozing",
+        semesterFee: "Bir semestr uchun to‘lov", semesterFeePlaceholder: "Masalan: har semestr uchun €150",
         deadline: "Ariza topshirish muddati", deadlinePlaceholder: "Imkon qadar yo‘nalishga xos muddatlarni kiriting",
+        qsRanking: "QS jahon universitetlari reytingi", qsRankingPlaceholder: "Masalan: 951-1000",
+        qsRankingYear: "QS reytingi yili", qsRankingYearPlaceholder: "Masalan: 2025",
         officialSite: "Universitetning rasmiy sayti", applicationLink: "Ariza topshirish ma’lumotlari havolasi",
         aboutUniversity: "Universitet haqida", saveUniversity: "Universitetni saqlash",
-        searchUniversities: "Universitetlarni qidirish", searchHint: "Universitet, shahar, mamlakat yoki yo‘nalish bo‘yicha qidiring.",
+        additionalInformation: "Qo‘shimcha ma’lumot",
+        additionalInformationPlaceholder: "Masalan: talabalar soni, til talablari, stipendiyalar yoki boshqa foydali ma’lumotlar",
+        searchUniversities: "Universitetlarni qidirish", searchHint: "Universitet, shahar, to‘lov yoki muddat bo‘yicha qidiring.",
         searchLabel: "Universitet qidiruvi", queryPlaceholder: "Masalan: Berlin yoki muhandislik", searchButton: "Qidirish",
         footer: "Ariza ma’lumotlari o‘zgarishi mumkin. Muddatlar, to‘lovlar va talablarni universitetdan tasdiqlang.",
-        programsDetail: "Yo‘nalishlar", tuitionDetail: "To‘lovlar", deadlineDetail: "Muddat",
-        officialWebsite: "Rasmiy sayt", applicationInformation: "Ariza haqida ma’lumot",
+        programsDetail: "Yo‘nalishlar", tuitionDetail: "To‘lovlar", semesterFeeDetail: "Bir semestr uchun to‘lov", deadlineDetail: "Muddat",
+        qsRankingDetail: "QS reytingi", qsRankingYearDetail: "QS reytingi yili",
+        additionalInformationDetail: "Qo‘shimcha ma’lumot",
+        officialWebsite: "Rasmiy sayt", applicationInformation: "Ariza haqida ma’lumot", notProvided: "Ma’lumot yo‘q",
         noResults: "Bu so‘rov bo‘yicha universitet topilmadi. Boshqa nom, shahar yoki yo‘nalishni kiriting.",
         loading: "Universitet ma’lumotlari yuklanmoqda...", universityCountOne: "ta universitet topildi.", universityCountMany: "ta universitet topildi.",
         searchError: "Universitetlarni yuklab bo‘lmadi: {error}", accountRoleError: "Tizimga kirdingiz, ammo administrator holatini aniqlab bo‘lmadi: {error}",
@@ -336,22 +405,29 @@
         brand: "Справочник университетов", headerNote: "Изучайте возможности обучения в Германии", language: "Язык",
         eyebrow: "Планируйте следующий шаг", pageTitle: "Найдите университет, который вам подходит.",
         intro: "Ищите информацию об университетах, сравнивайте условия поступления и переходите по официальным ссылкам, чтобы узнать актуальные требования.",
-        account: "Ваша учётная запись", accountHint: "Войдите, чтобы искать университеты в каталоге.",
+        account: "Аккаунт", accountHint: "Информация об университетах открыта всем. Войдите или создайте аккаунт.",
         firstName: "Имя", lastName: "Фамилия", email: "Электронная почта", passwordLabel: "Пароль (не менее 6 символов)",
         createAccount: "Создать учётную запись", logIn: "Войти", resendConfirmation: "Отправить письмо для подтверждения ещё раз",
         signedInAs: "Вы вошли как:", logOut: "Выйти", addUniversity: "Добавить университет",
         adminHint: "Добавлять университеты в каталог могут только администраторы.",
-        universityName: "Название университета", city: "Город", country: "Страна",
+        universityName: "Название университета", city: "Город", region: "Земля / регион", country: "Страна",
         programs: "Программы или направления", programPlaceholder: "Например: информатика, инженерия",
         tuition: "Стоимость обучения и сборы", tuitionPlaceholder: "Укажите, что актуальную стоимость нужно проверить",
+        semesterFee: "Плата за семестр", semesterFeePlaceholder: "Например: 150 € за семестр",
         deadline: "Срок подачи заявки", deadlinePlaceholder: "По возможности укажите сроки для конкретной программы",
+        qsRanking: "Мировой рейтинг университетов QS", qsRankingPlaceholder: "Например: 951-1000",
+        qsRankingYear: "Год рейтинга QS", qsRankingYearPlaceholder: "Например: 2025",
         officialSite: "Официальный сайт университета", applicationLink: "Ссылка с информацией о поступлении",
         aboutUniversity: "Об университете", saveUniversity: "Сохранить университет",
-        searchUniversities: "Поиск университетов", searchHint: "Ищите по названию университета, городу, стране или направлению.",
+        additionalInformation: "Дополнительная информация",
+        additionalInformationPlaceholder: "Например: число студентов, языковые требования, стипендии или другие полезные сведения",
+        searchUniversities: "Поиск университетов", searchHint: "Ищите по названию университета, городу, стоимости или сроку.",
         searchLabel: "Поиск университета", queryPlaceholder: "Например: Берлин или инженерия", searchButton: "Найти",
         footer: "Информация о поступлении может меняться. Уточняйте сроки, стоимость и требования в университете.",
-        programsDetail: "Программы", tuitionDetail: "Стоимость", deadlineDetail: "Срок",
-        officialWebsite: "Официальный сайт", applicationInformation: "Информация о поступлении",
+        programsDetail: "Программы", tuitionDetail: "Стоимость", semesterFeeDetail: "Плата за семестр", deadlineDetail: "Срок",
+        qsRankingDetail: "Рейтинг QS", qsRankingYearDetail: "Год рейтинга QS",
+        additionalInformationDetail: "Дополнительная информация",
+        officialWebsite: "Официальный сайт", applicationInformation: "Информация о поступлении", notProvided: "Не указано",
         noResults: "По запросу ничего не найдено. Попробуйте другое название, город или направление.",
         loading: "Загружаем информацию об университетах...", universityCountOne: "университет найден.", universityCountMany: "университетов найдено.",
         searchError: "Не удалось загрузить университеты: {error}", accountRoleError: "Вы вошли, но не удалось проверить статус администратора: {error}",
@@ -398,7 +474,29 @@
         element.placeholder = t(element.dataset.i18nPlaceholder);
       });
       document.getElementById("languageSelect").setAttribute("aria-label", t("language"));
+      if (!activeUserId) document.getElementById("accountToggle").textContent = t("account");
       renderUniversities(latestUniversities);
+    }
+
+    function setAuthMode(mode) {
+      const creatingAccount = mode === "signup";
+      const nameFields = document.getElementById("nameFields");
+      nameFields.classList.toggle("hidden", !creatingAccount);
+      document.getElementById("firstName").required = creatingAccount;
+      document.getElementById("lastName").required = creatingAccount;
+      document.getElementById("signUpButton").classList.toggle("hidden", !creatingAccount);
+      document.getElementById("logInButton").classList.toggle("hidden", creatingAccount);
+      document.getElementById("showLogInButton").setAttribute("aria-pressed", String(!creatingAccount));
+      document.getElementById("showSignUpButton").setAttribute("aria-pressed", String(creatingAccount));
+      clearMessage(authMsg);
+    }
+
+    function toggleAccountPanel(forceOpen) {
+      const panel = document.getElementById("accountPanel");
+      const toggle = document.getElementById("accountToggle");
+      const shouldOpen = forceOpen === undefined ? panel.classList.contains("hidden") : forceOpen;
+      panel.classList.toggle("hidden", !shouldOpen);
+      toggle.setAttribute("aria-expanded", String(shouldOpen));
     }
 
     function getEmailRedirectUrl() {
@@ -448,12 +546,25 @@
       }
     }
 
-    function addDetail(list, label, value) {
-      if (!value) return;
+    function addDetail(list, label, value, showMissing = false) {
+      if (!value && !showMissing) return;
       const term = document.createElement("dt");
       const description = document.createElement("dd");
       term.textContent = label;
-      description.textContent = value;
+      description.textContent = value || t("notProvided");
+      list.append(term, description);
+    }
+
+    function addLinkDetail(list, label, value) {
+      const term = document.createElement("dt");
+      const description = document.createElement("dd");
+      term.textContent = label;
+      const link = safeLink(value, label);
+      if (link) {
+        description.append(link);
+      } else {
+        description.textContent = t("notProvided");
+      }
       list.append(term, description);
     }
 
@@ -475,30 +586,29 @@
         title.textContent = university.name;
         const location = document.createElement("p");
         location.className = "location";
-        location.textContent = [university.city, university.country].filter(Boolean).join(", ");
+        location.textContent = [university.city, university.region, university.country].filter(Boolean).join(", ");
+        const details = document.createElement("dl");
         const description = document.createElement("p");
         description.className = "description";
-        description.textContent = university.description;
-        const details = document.createElement("dl");
+        description.textContent = university.description || t("notProvided");
+        card.append(title, location, description);
         addDetail(details, t("programsDetail"), university.programs);
-        addDetail(details, t("tuitionDetail"), university.tuition);
-        addDetail(details, t("deadlineDetail"), university.deadline);
+        addDetail(details, t("tuitionDetail"), university.tuition, true);
+        addDetail(details, t("semesterFeeDetail"), university.semester_fee, true);
+        addDetail(details, t("deadlineDetail"), university.deadline, true);
+        addDetail(details, t("qsRankingDetail"), university.qs_ranking, true);
+        addDetail(details, t("qsRankingYearDetail"), university.qs_ranking_year, true);
+        addDetail(details, t("additionalInformationDetail"), university.additional_information);
+        addLinkDetail(details, t("officialWebsite"), university.official_url);
+        addLinkDetail(details, t("applicationInformation"), university.application_url);
 
-        const links = document.createElement("div");
-        links.className = "links";
-        const officialLink = safeLink(university.official_url, t("officialWebsite"));
-        const applicationLink = safeLink(university.application_url, t("applicationInformation"));
-        if (officialLink) links.append(officialLink);
-        if (applicationLink) links.append(applicationLink);
-
-        card.append(title, location, description, details);
-        if (links.childElementCount) card.append(links);
+        card.append(details);
         results.append(card);
       }
     }
 
     async function searchUniversities() {
-      if (!db || !activeUserId) return;
+      if (!db) return;
       const requestId = ++activeSearch;
       const searchTerm = document.getElementById("query").value.trim().slice(0, 120);
       const searchButton = document.getElementById("searchButton");
@@ -507,8 +617,9 @@
       results.replaceChildren();
 
       try {
-        const { data, error } = await db.rpc("search_universities", { search_term: searchTerm });
-        if (requestId !== activeSearch || !activeUserId) return;
+        const searchFunction = activeUserId ? "search_universities" : "search_public_universities";
+        const { data, error } = await db.rpc(searchFunction, { search_term: searchTerm });
+        if (requestId !== activeSearch) return;
         if (error) throw error;
         latestUniversities = data || [];
         renderUniversities(latestUniversities);
@@ -530,8 +641,10 @@
       document.getElementById("loggedOut").classList.add("hidden");
       document.getElementById("loggedIn").classList.remove("hidden");
       document.getElementById("universityArea").classList.remove("hidden");
-      document.getElementById("userName").textContent =
-        [user.user_metadata?.first_name, user.user_metadata?.last_name].filter(Boolean).join(" ") || user.email;
+      const displayName = [user.user_metadata?.first_name, user.user_metadata?.last_name].filter(Boolean).join(" ") || user.email;
+      document.getElementById("userName").textContent = displayName;
+      document.getElementById("accountToggle").textContent = displayName;
+      toggleAccountPanel(false);
       document.getElementById("adminPanel").classList.add("hidden");
       clearMessage(authMsg);
 
@@ -549,24 +662,21 @@
     function applySession(session) {
       const user = session?.user;
       if (!user) {
-        if (!activeUserId) {
-          document.getElementById("loggedOut").classList.remove("hidden");
-          document.getElementById("loggedIn").classList.add("hidden");
-          document.getElementById("universityArea").classList.add("hidden");
-          document.getElementById("adminPanel").classList.add("hidden");
-          return;
+        if (activeUserId) {
+          activeUserId = null;
+          isAdmin = false;
+          activeSearch += 1;
+          latestUniversities = [];
+          setBusy(document.getElementById("searchButton"), false);
+          results.replaceChildren();
+          clearMessage(searchMsg);
         }
-        activeUserId = null;
-        isAdmin = false;
-        activeSearch += 1;
-        latestUniversities = [];
-        setBusy(document.getElementById("searchButton"), false);
         document.getElementById("loggedOut").classList.remove("hidden");
         document.getElementById("loggedIn").classList.add("hidden");
-        document.getElementById("universityArea").classList.add("hidden");
+        document.getElementById("accountToggle").textContent = t("account");
+        document.getElementById("universityArea").classList.remove("hidden");
         document.getElementById("adminPanel").classList.add("hidden");
-        results.replaceChildren();
-        clearMessage(searchMsg);
+        void searchUniversities();
         return;
       }
 
@@ -694,6 +804,16 @@
 
     document.getElementById("signUpButton").addEventListener("click", signUp);
     document.getElementById("logInButton").addEventListener("click", logIn);
+    document.getElementById("showLogInButton").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("showSignUpButton").addEventListener("click", () => setAuthMode("signup"));
+    document.getElementById("accountToggle").addEventListener("click", () => toggleAccountPanel());
+    document.addEventListener("click", (event) => {
+      const accountMenu = document.querySelector(".account-menu");
+      if (!accountMenu.contains(event.target)) toggleAccountPanel(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") toggleAccountPanel(false);
+    });
     document.getElementById("resendConfirmationButton").addEventListener("click", resendConfirmation);
     document.getElementById("logOutButton").addEventListener("click", logOut);
     document.getElementById("languageSelect").addEventListener("change", (event) => {
@@ -721,6 +841,7 @@
       db.auth.onAuthStateChange((_event, session) => applySession(session));
     }
 
+    setAuthMode("login");
     applyLanguage(localStorage.getItem("university-guide-language") || "en");
     void initialize();
   </script>
