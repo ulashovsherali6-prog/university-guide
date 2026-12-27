@@ -18,3 +18,21 @@ section.innerHTML='<section class="home-section"><div class="home-section-head">
 section.querySelectorAll('[data-home-search]').forEach(link=>link.addEventListener('click',()=>{const input=document.querySelector('#query'),form=document.querySelector('#searchForm');if(input)input.value=link.dataset.homeSearch;if(form)form.requestSubmit()}));
 }
 document.addEventListener('university-language-changed',render);document.getElementById('languageSelect')?.addEventListener('change',()=>setTimeout(render,0));render();})();
+/* Persisted light/dark appearance switch, independent of account sign-in. */
+(()=>{
+ const key="university-guide-theme";
+ let stored;
+ try{stored=localStorage.getItem(key)}catch(_){}
+ const setTheme=(value)=>{
+  const theme=value==="light"?"light":"dark";
+  document.documentElement.dataset.theme=theme;
+  if(button){button.textContent=theme==="dark"?"☀ Light":"☾ Dark";button.setAttribute("aria-label",theme==="dark"?"Switch to light mode":"Switch to dark mode");button.setAttribute("aria-pressed",String(theme==="dark"))}
+ };
+ const button=document.createElement("button");
+ button.type="button";button.className="theme-toggle";
+ const tools=document.querySelector(".topbar-tools");
+ const account=tools?.querySelector(".account-menu");
+ if(tools)tools.insertBefore(button,account||null);
+ button.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";setTheme(next);try{localStorage.setItem(key,next)}catch(_){}});
+ setTheme(stored);
+})();
