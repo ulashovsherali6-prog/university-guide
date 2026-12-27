@@ -316,7 +316,7 @@
         <div class="university-filters" aria-label="Filter universities">
           <label><span data-i18n="filterCity">City</span> <select id="filterCity"><option value="">All cities</option></select></label>
           <label><span data-i18n="filterRegion">Region</span> <select id="filterRegion"><option value="">All regions</option></select></label>
-          <label><span data-i18n="filterSubject">Study subject</span> <select id="filterProgram"><option value="" data-i18n="allSubjects">All subjects</option><option>Computer Science</option><option>Engineering</option><option>Medicine</option><option>Business</option><option>Law</option><option>Physics</option><option>Biology</option><option>Architecture</option><option>Humanities</option><option>Economics</option></select></label>
+          <label><span data-i18n="filterSubject">Study subject</span> <select id="filterProgram"><option value="" data-i18n="allSubjects">All subjects</option><option value="Computer Science">Computer Science</option><option value="Engineering">Engineering</option><option value="Medicine">Medicine</option><option value="Business">Business</option><option value="Law">Law</option><option value="Physics">Physics</option><option value="Biology">Biology</option><option value="Architecture">Architecture</option><option value="Humanities">Humanities</option><option value="Economics">Economics</option></select></label>
           <button type="button" id="clearUniversityFilters" data-i18n="clearFilters">Clear filters</button>
         </div>
         <p id="searchMsg" class="notice" role="status" aria-live="polite"></p>
@@ -496,6 +496,11 @@
       });
       document.getElementById("languageSelect").setAttribute("aria-label", t("language"));
       if (!activeUserId) document.getElementById("accountToggle").textContent = t("account");
+      const subjectLabels = [["Computer Science","Kompyuter fanlari","Информатика"],["Engineering","Muhandislik","Инженерия"],["Medicine","Tibbiyot","Медицина"],["Business","Biznes","Бизнес"],["Law","Huquq","Право"],["Physics","Fizika","Физика"],["Biology","Biologiya","Биология"],["Architecture","Arxitektura","Архитектура"],["Humanities","Gumanitar fanlar","Гуманитарные науки"],["Economics","Iqtisodiyot","Экономика"]];
+      document.querySelectorAll("#filterProgram option[value]").forEach(option => {
+        const item = subjectLabels.find(x => x[0] === option.value);
+        if (item) option.textContent = item[currentLanguage === "uz" ? 1 : currentLanguage === "ru" ? 2 : 0];
+      });
       updateUniversityFilters(latestUniversities);
       renderUniversities(filteredUniversities());
       document.dispatchEvent(new Event("university-language-changed"));
