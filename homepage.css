@@ -69,3 +69,12 @@ main{background:transparent}
 .university-ranking{flex-shrink:0;border:1px solid #8db9e5;border-radius:9px;padding:6px 10px;color:#d4eaff;background:#23486d;font-weight:800;font-size:12px}
 .university-tuition{margin:10px 0;color:#dce9f7;font-size:14px}
 @media(max-width:520px){.home-quick-search form{flex-direction:column}.university-heading-row{flex-wrap:wrap}}
+
+/* Compact ChatGPT-style account access in the far-right header corner. */
+.topbar-tools{margin-left:auto}
+.account-menu{flex:0 0 auto}
+.account-toggle{width:42px;min-width:42px;height:42px;min-height:42px;padding:0!important;border-radius:50%!important;font-size:0!important;display:grid;place-items:center;background:#244e80!important;border:1px solid #547ba8!important;color:transparent!important;box-shadow:0 2px 9px #07162b33}
+.account-toggle::before{content:"";display:block;width:23px;height:23px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 21c.2-4.3 3-6.5 7.5-6.5s7.3 2.2 7.5 6.5'/%3E%3C/svg%3E")}
+.account-toggle:hover,.account-toggle[aria-expanded="true"]{background:#3474bd!important;box-shadow:0 0 0 3px #5f9fef33}
+.account-toggle:focus-visible{outline:3px solid #8fc4ff;outline-offset:3px}
+.account-panel{z-index:100;right:0}
