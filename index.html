@@ -160,7 +160,7 @@
     .profile-button{display:inline-block;margin-top:10px;background:#165bc0;color:white;padding:11px 16px;border-radius:9px;text-decoration:none;font-weight:700}
     .profile-button:hover{background:#0e428e}
     .university-card{transition:box-shadow .2s,transform .2s}.university-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px #15345b1b}
-    #qsRankingYear,#additionalInformation,label[for="qsRankingYear"],label[for="additionalInformation"]{display:none}
+
   </style>
 </head>
 <body>
@@ -272,14 +272,6 @@
               <input id="deadline" name="deadline" maxlength="300" data-i18n-placeholder="deadlinePlaceholder" placeholder="Use program-specific dates where possible">
             </div>
             <div class="field">
-              <label for="qsRanking" data-i18n="qsRanking">QS World University Ranking</label>
-              <input id="qsRanking" name="qs_ranking" maxlength="100" data-i18n-placeholder="qsRankingPlaceholder" placeholder="e.g. 951-1000">
-            </div>
-            <div class="field">
-              <label for="qsRankingYear" data-i18n="qsRankingYear">QS ranking year</label>
-              <input id="qsRankingYear" name="qs_ranking_year" maxlength="20" data-i18n-placeholder="qsRankingYearPlaceholder" placeholder="e.g. 2025">
-            </div>
-            <div class="field">
               <label for="officialUrl" data-i18n="officialSite">Official university website</label>
               <input id="officialUrl" name="official_url" type="url" maxlength="500" placeholder="https://..." required>
             </div>
@@ -290,10 +282,6 @@
             <div class="field full">
               <label for="description" data-i18n="aboutUniversity">About the university</label>
               <textarea id="description" name="description" maxlength="3000" required></textarea>
-            </div>
-            <div class="field full">
-              <label for="additionalInformation" data-i18n="additionalInformation">Additional information</label>
-              <textarea id="additionalInformation" name="additional_information" maxlength="5000" data-i18n-placeholder="additionalInformationPlaceholder" placeholder="e.g. student population, language requirements, scholarships, or other useful details"></textarea>
             </div>
           </div>
           <div class="actions">
@@ -902,6 +890,6 @@
     applyLanguage(localStorage.getItem("university-guide-language") || "en");
     void initialize();
   </script>
-  <script src="homepage.js" defer></script>
+  <script src="homepage.js?v=20261227-2" defer></script>
 </body>
 </html>
