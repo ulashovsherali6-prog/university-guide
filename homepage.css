@@ -78,3 +78,43 @@ main{background:transparent}
 .account-toggle:hover,.account-toggle[aria-expanded="true"]{background:#3474bd!important;box-shadow:0 0 0 3px #5f9fef33}
 .account-toggle:focus-visible{outline:3px solid #8fc4ff;outline-offset:3px}
 .account-panel{z-index:100;right:0}
+
+/* Visitor-selectable appearance: dark is the default. */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#080d16!important;color:#e5edf8!important}
+html[data-theme="dark"] .topbar{background:#0d1421!important;border-bottom:1px solid #26364c!important}
+html[data-theme="dark"] .brand{color:#f1f6ff!important}
+html[data-theme="dark"] .topbar-note,html[data-theme="dark"] .language-picker{color:#aebdd0!important}
+html[data-theme="dark"] .hero{background:linear-gradient(110deg,#101b2c,#172b44 62%,#1d3856)!important}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .home-card,html[data-theme="dark"] .home-step,html[data-theme="dark"] .university-card{background:#121e2d!important;border-color:#304157!important;color:#e4edfa!important}
+html[data-theme="dark"] .home-section-head h2,html[data-theme="dark"] .home-card strong,html[data-theme="dark"] .home-step h3,html[data-theme="dark"] .panel h2,html[data-theme="dark"] .university-card h3{color:#f0f6ff!important}
+html[data-theme="dark"] .home-section-head p,html[data-theme="dark"] .home-step p{color:#b6c6d9!important}
+html[data-theme="dark"] .university-profile-link{color:#a8ceff!important}
+html[data-theme="dark"] .university-filters{background:#18283c!important}
+html[data-theme="dark"] .home-quick-search{background:#121e2d!important}
+html[data-theme="dark"] .account-panel{background:#142235!important;border-color:#364b66!important;color:#eaf2fc!important}
+html[data-theme="dark"] .account-panel h2,html[data-theme="dark"] .account-panel label{color:#f0f6ff!important}
+html[data-theme="dark"] .account-panel p{color:#c2d0e0!important}
+html[data-theme="dark"] .home-kicker{color:#8cbcff!important}
+html[data-theme="dark"] footer{color:#9baec5!important}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"] body{background:#f7f9fd!important;color:#172b3a!important}
+html[data-theme="light"] .topbar{background:#fff!important}
+html[data-theme="light"] .brand{color:#153a76!important}
+html[data-theme="light"] .panel,html[data-theme="light"] .home-card,html[data-theme="light"] .home-step,html[data-theme="light"] .university-card{background:#fff!important;border-color:#dce4e8!important;color:#172b3a!important}
+html[data-theme="light"] .home-card strong,html[data-theme="light"] .home-step h3,html[data-theme="light"] .university-card h3,html[data-theme="light"] .panel h2{color:#173d50!important}
+html[data-theme="light"] .home-section-head h2{color:#122f55!important}
+html[data-theme="light"] .home-section-head p,html[data-theme="light"] .home-step p{color:#617185!important}
+html[data-theme="light"] .university-card .location,html[data-theme="light"] .university-card .description{color:#5e6f79!important}
+html[data-theme="light"] .university-profile-link{color:#164e9e!important}
+html[data-theme="light"] .university-filters{background:#f0f5ff!important}
+html[data-theme="light"] .university-filters label{color:#314b59!important}
+html[data-theme="light"] .home-quick-search{background:#eef5ff!important;border-color:#c6d8ed!important}
+html[data-theme="light"] .home-quick-search h2{color:#153a76!important}
+html[data-theme="light"] .account-panel{background:#fff!important;color:#172b3a!important}
+html[data-theme="light"] .account-panel h2{color:#183e52!important}
+html[data-theme="light"] .university-ranking{background:#e8f1ff!important;color:#174e88!important}
+html[data-theme="light"] .university-tuition{color:#385868!important}
+.theme-toggle{min-width:44px;min-height:42px;padding:8px 12px!important;background:#21364e!important;border:1px solid #536982!important;border-radius:24px!important;color:#f5f8ff!important;font-size:13px;white-space:nowrap}
+html[data-theme="light"] .theme-toggle{background:#eef4ff!important;color:#184d91!important;border-color:#bdd0eb!important}
+@media(max-width:480px){.topbar-tools{gap:7px!important}.theme-toggle{padding:8px!important;font-size:12px}}
