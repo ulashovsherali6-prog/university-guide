@@ -314,10 +314,10 @@
           <button id="searchButton" type="submit" data-i18n="searchButton">Search</button>
         </form>
         <div class="university-filters" aria-label="Filter universities">
-          <label>City <select id="filterCity"><option value="">All cities</option></select></label>
-          <label>Region <select id="filterRegion"><option value="">All regions</option></select></label>
-          <label>Study subject <select id="filterProgram"><option value="">All subjects</option><option>Computer Science</option><option>Engineering</option><option>Medicine</option><option>Business</option><option>Law</option><option>Physics</option><option>Biology</option><option>Architecture</option><option>Humanities</option><option>Economics</option></select></label>
-          <button type="button" id="clearUniversityFilters">Clear filters</button>
+          <label><span data-i18n="filterCity">City</span> <select id="filterCity"><option value="">All cities</option></select></label>
+          <label><span data-i18n="filterRegion">Region</span> <select id="filterRegion"><option value="">All regions</option></select></label>
+          <label><span data-i18n="filterSubject">Study subject</span> <select id="filterProgram"><option value="" data-i18n="allSubjects">All subjects</option><option>Computer Science</option><option>Engineering</option><option>Medicine</option><option>Business</option><option>Law</option><option>Physics</option><option>Biology</option><option>Architecture</option><option>Humanities</option><option>Economics</option></select></label>
+          <button type="button" id="clearUniversityFilters" data-i18n="clearFilters">Clear filters</button>
         </div>
         <p id="searchMsg" class="notice" role="status" aria-live="polite"></p>
         <div id="results" class="results" aria-live="polite"></div>
@@ -338,6 +338,7 @@
     const results = document.getElementById("results");
     const translations = {
       en: {
+        filterCity: "City", filterRegion: "Region", filterSubject: "Study subject", allCities: "All cities", allRegions: "All regions", allSubjects: "All subjects", clearFilters: "Clear filters", viewDetails: "View university details →",
         brand: "University Guide", headerNote: "Explore study options in Germany", language: "Language",
         eyebrow: "Plan your next step", pageTitle: "Find a university that fits your plans.",
         intro: "Search university profiles, compare key application information, and follow official links for the latest requirements.",
@@ -379,6 +380,7 @@
         universitySavedCount: "university saved."
       },
       uz: {
+        filterCity: "Shahar", filterRegion: "Hudud", filterSubject: "Ta’lim yo‘nalishi", allCities: "Barcha shaharlar", allRegions: "Barcha hududlar", allSubjects: "Barcha yo‘nalishlar", clearFilters: "Filtrlarni tozalash", viewDetails: "Universitet haqida batafsil →",
         brand: "Universitetlar qo‘llanmasi", headerNote: "Germaniyada ta’lim imkoniyatlarini o‘rganing", language: "Til",
         eyebrow: "Keyingi qadamingizni rejalashtiring", pageTitle: "Rejalaringizga mos universitetni toping.",
         intro: "Universitetlar haqidagi ma’lumotlarni qidiring, ariza topshirish shartlarini solishtiring va eng yangi ma’lumotlar uchun rasmiy havolalardan foydalaning.",
@@ -420,6 +422,7 @@
         universitySavedCount: "ta universitet saqlandi."
       },
       ru: {
+        filterCity: "Город", filterRegion: "Регион", filterSubject: "Направление обучения", allCities: "Все города", allRegions: "Все регионы", allSubjects: "Все направления", clearFilters: "Сбросить фильтры", viewDetails: "Подробнее об университете →",
         brand: "Справочник университетов", headerNote: "Изучайте возможности обучения в Германии", language: "Язык",
         eyebrow: "Планируйте следующий шаг", pageTitle: "Найдите университет, который вам подходит.",
         intro: "Ищите информацию об университетах, сравнивайте условия поступления и переходите по официальным ссылкам, чтобы узнать актуальные требования.",
@@ -493,7 +496,9 @@
       });
       document.getElementById("languageSelect").setAttribute("aria-label", t("language"));
       if (!activeUserId) document.getElementById("accountToggle").textContent = t("account");
-      renderUniversities(latestUniversities);
+      updateUniversityFilters(latestUniversities);
+      renderUniversities(filteredUniversities());
+      document.dispatchEvent(new Event("university-language-changed"));
     }
 
     function setAuthMode(mode) {
@@ -591,7 +596,7 @@
         const select = document.getElementById(id);
         const selected = select.value;
         const values = [...new Set(universities.map(u => u[key]).filter(Boolean))].sort((a,b) => a.localeCompare(b));
-        select.replaceChildren(new Option(id === "filterCity" ? "All cities" : "All regions", ""));
+        select.replaceChildren(new Option(id === "filterCity" ? t("allCities") : t("allRegions"), ""));
         for (const value of values) select.add(new Option(value, value));
         select.value = values.includes(selected) ? selected : "";
       }
@@ -629,7 +634,7 @@
 
         const title = document.createElement("h3");
         const link = document.createElement("a");
-        link.href = "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city);
+        link.href = "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city) + "&lang=" + encodeURIComponent(currentLanguage);
         link.textContent = university.name;
         link.className = "university-profile-link";
         link.target = "_blank";
@@ -649,7 +654,7 @@
         more.className = "profile-button";
         more.target = "_blank";
         more.rel = "noopener noreferrer";
-        more.textContent = "View university details →";
+        more.textContent = t("viewDetails");
         card.append(title, location, description, programs, more);
         results.append(card);
       }
