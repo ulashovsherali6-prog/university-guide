@@ -152,6 +152,10 @@
   </style>
   <link rel="stylesheet" href="homepage.css">
   <style>
+    .university-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px;padding:17px;background:#f0f5ff;border-radius:12px}
+    .university-filters label{display:flex;flex-direction:column;gap:6px;flex:1 1 170px;font-weight:700;font-size:13px}
+    .university-filters select{width:100%;padding:11px;border:1px solid #ccd8e9;border-radius:9px;background:white;font:inherit}
+    .university-filters button{padding:11px 16px;border-radius:9px;border:1px solid #aabdd8;background:white;color:#184d91;cursor:pointer}
     .university-profile-link{color:#164e9e;text-decoration:none}.university-profile-link:hover{text-decoration:underline}
     .profile-button{display:inline-block;margin-top:10px;background:#165bc0;color:white;padding:11px 16px;border-radius:9px;text-decoration:none;font-weight:700}
     .profile-button:hover{background:#0e428e}
@@ -309,6 +313,12 @@
           <input id="query" name="query" maxlength="120" data-i18n-placeholder="queryPlaceholder" placeholder="Try “Berlin” or “engineering”">
           <button id="searchButton" type="submit" data-i18n="searchButton">Search</button>
         </form>
+        <div class="university-filters" aria-label="Filter universities">
+          <label>City <select id="filterCity"><option value="">All cities</option></select></label>
+          <label>Region <select id="filterRegion"><option value="">All regions</option></select></label>
+          <label>Study subject <select id="filterProgram"><option value="">All subjects</option><option>Computer Science</option><option>Engineering</option><option>Medicine</option><option>Business</option><option>Law</option><option>Physics</option><option>Biology</option><option>Architecture</option><option>Humanities</option><option>Economics</option></select></label>
+          <button type="button" id="clearUniversityFilters">Clear filters</button>
+        </div>
         <p id="searchMsg" class="notice" role="status" aria-live="polite"></p>
         <div id="results" class="results" aria-live="polite"></div>
       </section>
@@ -576,6 +586,33 @@
       list.append(term, description);
     }
 
+    function updateUniversityFilters(universities) {
+      for (const [id, key] of [["filterCity","city"],["filterRegion","region"]]) {
+        const select = document.getElementById(id);
+        const selected = select.value;
+        const values = [...new Set(universities.map(u => u[key]).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+        select.replaceChildren(new Option(id === "filterCity" ? "All cities" : "All regions", ""));
+        for (const value of values) select.add(new Option(value, value));
+        select.value = values.includes(selected) ? selected : "";
+      }
+    }
+    function filteredUniversities() {
+      const city = document.getElementById("filterCity").value;
+      const region = document.getElementById("filterRegion").value;
+      const program = document.getElementById("filterProgram").value.toLowerCase();
+      return latestUniversities.filter(u => (!city || u.city === city) && (!region || u.region === region) && (!program || (u.programs || "").toLowerCase().includes(program)));
+    }
+    function applyUniversityFilters() {
+      const visible = filteredUniversities();
+      renderUniversities(visible);
+      const countLabel = visible.length === 1 ? t("universityCountOne") : t("universityCountMany");
+      showMessage(searchMsg, visible.length + " " + countLabel, "success");
+    }
+    document.addEventListener("change", e => { if (["filterCity","filterRegion","filterProgram"].includes(e.target.id)) applyUniversityFilters(); });
+    document.getElementById("clearUniversityFilters").addEventListener("click", () => {
+      for (const id of ["filterCity","filterRegion","filterProgram"]) document.getElementById(id).value = "";
+      applyUniversityFilters();
+    });
     function renderUniversities(universities) {
       results.replaceChildren();
       if (!universities || universities.length === 0) {
@@ -595,6 +632,8 @@
         link.href = "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city);
         link.textContent = university.name;
         link.className = "university-profile-link";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
         title.append(link);
         const location = document.createElement("p");
         location.className = "location";
@@ -608,6 +647,8 @@
         const more = document.createElement("a");
         more.href = link.href;
         more.className = "profile-button";
+        more.target = "_blank";
+        more.rel = "noopener noreferrer";
         more.textContent = "View university details →";
         card.append(title, location, description, programs, more);
         results.append(card);
@@ -629,9 +670,8 @@
         if (requestId !== activeSearch) return;
         if (error) throw error;
         latestUniversities = data || [];
-        renderUniversities(latestUniversities);
-        const countLabel = latestUniversities.length === 1 ? t("universityCountOne") : t("universityCountMany");
-        showMessage(searchMsg, `${latestUniversities.length} ${countLabel}`, "success");
+        updateUniversityFilters(latestUniversities);
+        applyUniversityFilters();
       } catch (error) {
         if (requestId !== activeSearch) return;
         latestUniversities = [];
