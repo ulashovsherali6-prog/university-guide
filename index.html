@@ -632,7 +632,17 @@
         link.className = "university-profile-link";
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        title.append(link);\n        const headingRow = document.createElement("div");\n        headingRow.className = "university-heading-row";\n        headingRow.append(title);\n        const rank = university.qs_ranking || university.qs_rank || null;\n        if (rank && String(rank).trim() && !/not provided/i.test(String(rank))) {\n          const badge = document.createElement("span");\n          badge.className = "university-ranking";\n          badge.textContent = "QS #" + String(rank).replace(/^#/, "");\n          headingRow.append(badge);\n        }
+        title.append(link);
+        const headingRow = document.createElement("div");
+        headingRow.className = "university-heading-row";
+        headingRow.append(title);
+        const rank = university.qs_ranking || university.qs_rank || null;
+        if (rank && String(rank).trim() && !/not provided/i.test(String(rank))) {
+          const badge = document.createElement("span");
+          badge.className = "university-ranking";
+          badge.textContent = "QS #" + String(rank).replace(/^#/, "");
+          headingRow.append(badge);
+        }
         const location = document.createElement("p");
         location.className = "location";
         location.textContent = [university.city, university.region, university.country].filter(Boolean).join(", ");
@@ -648,7 +658,10 @@
         more.target = "_blank";
         more.rel = "noopener noreferrer";
         more.textContent = t("viewDetails");
-        const tuition = document.createElement("p");\n        tuition.className = "university-tuition";\n        tuition.textContent = t("tuitionDetail") + ": " + (university.tuition || t("notProvided"));\n        card.append(headingRow, location, description, programs, tuition, more);
+        const tuition = document.createElement("p");
+        tuition.className = "university-tuition";
+        tuition.textContent = t("tuitionDetail") + ": " + (university.tuition || t("notProvided"));
+        card.append(headingRow, location, description, programs, tuition, more);
         results.append(card);
       }
     }
