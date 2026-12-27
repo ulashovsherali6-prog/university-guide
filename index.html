@@ -151,6 +151,13 @@
     }
   </style>
   <link rel="stylesheet" href="homepage.css">
+  <style>
+    .university-profile-link{color:#164e9e;text-decoration:none}.university-profile-link:hover{text-decoration:underline}
+    .profile-button{display:inline-block;margin-top:10px;background:#165bc0;color:white;padding:11px 16px;border-radius:9px;text-decoration:none;font-weight:700}
+    .profile-button:hover{background:#0e428e}
+    .university-card{transition:box-shadow .2s,transform .2s}.university-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px #15345b1b}
+    #qsRankingYear,#additionalInformation,label[for="qsRankingYear"],label[for="additionalInformation"]{display:none}
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -584,26 +591,25 @@
         card.className = "university-card";
 
         const title = document.createElement("h3");
-        title.textContent = university.name;
+        const link = document.createElement("a");
+        link.href = "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city);
+        link.textContent = university.name;
+        link.className = "university-profile-link";
+        title.append(link);
         const location = document.createElement("p");
         location.className = "location";
         location.textContent = [university.city, university.region, university.country].filter(Boolean).join(", ");
-        const details = document.createElement("dl");
         const description = document.createElement("p");
         description.className = "description";
-        description.textContent = university.description || t("notProvided");
-        card.append(title, location, description);
-        addDetail(details, t("programsDetail"), university.programs);
-        addDetail(details, t("tuitionDetail"), university.tuition, true);
-        addDetail(details, t("semesterFeeDetail"), university.semester_fee, true);
-        addDetail(details, t("deadlineDetail"), university.deadline, true);
-        addDetail(details, t("qsRankingDetail"), university.qs_ranking, true);
-        addDetail(details, t("qsRankingYearDetail"), university.qs_ranking_year, true);
-        addDetail(details, t("additionalInformationDetail"), university.additional_information);
-        addLinkDetail(details, t("officialWebsite"), university.official_url);
-        addLinkDetail(details, t("applicationInformation"), university.application_url);
-
-        card.append(details);
+        description.textContent = university.description || "";
+        const programs = document.createElement("p");
+        programs.className = "description";
+        programs.textContent = university.programs ? t("programsDetail") + ": " + university.programs : "";
+        const more = document.createElement("a");
+        more.href = link.href;
+        more.className = "profile-button";
+        more.textContent = "View university details →";
+        card.append(title, location, description, programs, more);
         results.append(card);
       }
     }
