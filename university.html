@@ -19,7 +19,7 @@ async function load(){if(!name||!city){set("name",strings[15]);set("status",stri
 try{if(!client)throw new Error("University data service unavailable");const {data,error}=await client.rpc("search_public_universities",{search_term:name});if(error)throw error;const row=(data||[]).find(x=>x.name===name&&x.city===city);if(!row){set("name",strings[17]);set("status",strings[18]);return}
 set("name",row.name);set("location",[row.city,row.region,row.country].filter(Boolean).join(" · "));
 ["description","programs","tuition","semester_fee","deadline"].forEach(key=>set(key,row[key]));
-const links=document.getElementById("links");for(const [label,value] of [[strings[12],row.official_url],[strings[13],row.application_url]]){const url=validUrl(value);if(!url)continue;const a=document.createElement("a");a.className="btn"+(label.startsWith("Application")?" secondary":"");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(label==="Official university website"?strings[12]:strings[13])+" ↗";links.append(a)}
+const links=document.getElementById("links");for(const [label,value,isApplication] of [[strings[12],row.official_url,false],[strings[13],row.application_url,true]]){const url=validUrl(value);if(!url)continue;const a=document.createElement("a");a.className="btn"+(isApplication?" secondary":"");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" ↗";links.append(a)}
 document.getElementById("profile").hidden=false;
 }catch(e){set("status",strings[19]);console.error(e)}}
 load();
