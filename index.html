@@ -314,6 +314,7 @@
   </main>
   <footer data-i18n="footer">Application details can change. Confirm deadlines, fees, and requirements with each university.</footer>
 
+  <script src="catalog-localization.js?v=20261229"></script>
   <script>
     const SUPABASE_URL = "https://zscihioosaivgcasrldx.supabase.co";
     const SUPABASE_KEY = "sb_publishable_RJHCoeWljNlj0Mv_oapraQ__stOLEfI";
@@ -484,13 +485,18 @@
       });
       document.getElementById("languageSelect").setAttribute("aria-label", t("language"));
       if (!activeUserId) document.getElementById("accountToggle").textContent = t("account");
+      const filterGroup = document.querySelector(".university-filters");
+      if (filterGroup) filterGroup.setAttribute("aria-label", currentLanguage === "uz" ? "Universitetlarni filtrlash" : currentLanguage === "ru" ? "Фильтры университетов" : "Filter universities");
+      const accountModes = document.querySelector(".account-modes");
+      if (accountModes) accountModes.setAttribute("aria-label", currentLanguage === "uz" ? "Hisob sozlamalari" : currentLanguage === "ru" ? "Параметры аккаунта" : "Account options");
       const subjectLabels = [["Computer Science","Kompyuter fanlari","Информатика"],["Engineering","Muhandislik","Инженерия"],["Medicine","Tibbiyot","Медицина"],["Business","Biznes","Бизнес"],["Law","Huquq","Право"],["Physics","Fizika","Физика"],["Biology","Biologiya","Биология"],["Architecture","Arxitektura","Архитектура"],["Humanities","Gumanitar fanlar","Гуманитарные науки"],["Economics","Iqtisodiyot","Экономика"]];
       document.querySelectorAll("#filterProgram option[value]").forEach(option => {
         const item = subjectLabels.find(x => x[0] === option.value);
         if (item) option.textContent = item[currentLanguage === "uz" ? 1 : currentLanguage === "ru" ? 2 : 0];
       });
       updateUniversityFilters(latestUniversities);
-      renderUniversities(filteredUniversities());
+      if (searchMsg.classList.contains("success")) applyUniversityFilters();
+      else renderUniversities(filteredUniversities());
       document.dispatchEvent(new Event("university-language-changed"));
     }
 
@@ -590,7 +596,7 @@
         const selected = select.value;
         const values = [...new Set(universities.map(u => u[key]).filter(Boolean))].sort((a,b) => a.localeCompare(b));
         select.replaceChildren(new Option(id === "filterCity" ? t("allCities") : t("allRegions"), ""));
-        for (const value of values) select.add(new Option(value, value));
+        for (const value of values) select.add(new Option(window.universityCatalog?.place(value,currentLanguage) ?? value, value));
         select.value = values.includes(selected) ? selected : "";
       }
     }
@@ -645,13 +651,13 @@
         }
         const location = document.createElement("p");
         location.className = "location";
-        location.textContent = [university.city, university.region, university.country].filter(Boolean).join(", ");
+        location.textContent = [university.city, university.region, university.country].filter(Boolean).map(value=>window.universityCatalog?.place(value,currentLanguage) ?? value).join(", ");
         const description = document.createElement("p");
         description.className = "description";
-        description.textContent = university.description || "";
+        description.textContent = (window.universityCatalog?.text("description",university.description,currentLanguage) ?? university.description) || "";
         const programs = document.createElement("p");
         programs.className = "description";
-        programs.textContent = university.programs ? t("programsDetail") + ": " + university.programs : "";
+        programs.textContent = university.programs ? t("programsDetail") + ": " + (window.universityCatalog?.text("programs",university.programs,currentLanguage) ?? university.programs) : "";
         const more = document.createElement("a");
         more.href = link.href;
         more.className = "profile-button";
@@ -660,7 +666,7 @@
         more.textContent = t("viewDetails");
         const tuition = document.createElement("p");
         tuition.className = "university-tuition";
-        tuition.textContent = t("tuitionDetail") + ": " + (university.tuition || t("notProvided"));
+        tuition.textContent = t("tuitionDetail") + ": " + ((window.universityCatalog?.text("tuition",university.tuition,currentLanguage) ?? university.tuition) || t("notProvided"));
         card.append(headingRow, location, description, programs, tuition, more);
         results.append(card);
       }
@@ -903,6 +909,6 @@
     applyLanguage(localStorage.getItem("university-guide-language") || "en");
     void initialize();
   </script>
-  <script src="homepage.js?v=20261228-theme" defer></script>
+  <script src="homepage.js?v=20261229-localization" defer></script>
 </body>
 </html>
