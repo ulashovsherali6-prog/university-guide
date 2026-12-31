@@ -689,14 +689,6 @@
         tuition.className = "university-tuition";
         tuition.textContent = t("tuitionDetail") + ": " + ((university.isItalyListing ? italianText(university,"tuition",currentLanguage) : (window.universityCatalog?.text("tuition",university.tuition,currentLanguage) ?? university.tuition)) || t("notProvided"));
         card.append(headingRow, location, description, programs, tuition);
-        if (university.fee_url) {
-          const feeLink = document.createElement("a");
-          feeLink.href = university.fee_url;
-          feeLink.target = "_blank";
-          feeLink.rel = "noopener noreferrer";
-          feeLink.textContent = ({en:"Official tuition information ↗", uz:"Rasmiy to‘lov ma’lumotlari ↗", ru:"Официальная информация о стоимости ↗"})[currentLanguage] || "Official tuition information ↗";
-          card.append(feeLink, document.createElement("br"));
-        }
         card.append(more);
         results.append(card);
       }
