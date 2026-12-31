@@ -462,6 +462,9 @@
     let latestUniversities = [];
     const italianUniversities = [["University of Bologna","Bologna","https://www.unibo.it/en"],["Sapienza University of Rome","Rome","https://www.uniroma1.it/en"],["University of Padua","Padua","https://www.unipd.it/en/"],["University of Milan","Milan","https://www.unimi.it/en"],["University of Pisa","Pisa","https://www.unipi.it/en/"],["University of Turin","Turin","https://en.unito.it/"],["University of Florence","Florence","https://www.unifi.it/en"],["University of Naples Federico II","Naples","https://www.unina.it/"],["University of Trento","Trento","https://www.unitn.it/en"],["Politecnico di Milano","Milan","https://www.polimi.it/en"]].map(([name, city, official_url]) => ({name, city, country: "Italy", official_url, isItalyListing: true}));
 
+    const italianFeeInformation = {"University of Bologna":["€157.04 fixed fee + variable contribution (2026/27).","https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/tuition-fees-and-exemptions"],"Sapienza University of Rome":["€300–€1,500/year for eligible international bachelor’s and master’s students; regional tax and stamp duty extra (2026/27).","https://www.uniroma1.it/en/pagina/tuition-fees-and-benefits"],"University of Padua":["About €0–€3,000/year; eligibility and program affect fees.","https://www.unipd.it/en/contribuzione-studentesca"],"University of Milan":["Varies by program and circumstances; €146 first instalment (2026/27).","https://www.unimi.it/en/study/bachelor-and-master-study/fees-and-how-pay-them/fees-current-year"],"University of Pisa":["Up to €2,900/year tuition for on-time students (2026/27); regional tax and stamp duty extra.","https://www.unipi.it/en/education/registration/enrolment-and-registration/enrolment-for-international-students/university-fees-and-scholarships/"],"University of Turin":["Varies by country and program; €156 first instalment (2026/27).","https://www.en.unito.it/studying-unito/tuition-fees/tuition-fees-international-students"],"University of Florence":["Varies by income or country of residence; check official rates.","https://www.unifi.it/en/study-us/your-learning-path/start-your-enrolment/international-students"],"University of Naples Federico II":["Varies by program; check official rates.","https://www.international.unina.it/education/admission-regulation/"],"University of Trento":["Varies by program and admission score for non-EU students.","https://www.unitn.it/en/international/coming-unitrento/admission-how-it-works"],"Politecnico di Milano":["Varies by income, program and credits; check official rates.","https://www.polimi.it/en/prospective-students/how-much-does-it-cost/laurea-laurea-magistrale-and-single-cycle-programmes"]};
+    italianUniversities.forEach(university => { const info = italianFeeInformation[university.name]; if (info) { university.tuition = info[0]; university.fee_url = info[1]; } });
+
     function t(key, values) {
       let text = translations[currentLanguage][key] || translations.en[key] || key;
       if (values) {
@@ -670,7 +673,16 @@
         const tuition = document.createElement("p");
         tuition.className = "university-tuition";
         tuition.textContent = t("tuitionDetail") + ": " + ((window.universityCatalog?.text("tuition",university.tuition,currentLanguage) ?? university.tuition) || t("notProvided"));
-        card.append(headingRow, location, description, programs, tuition, more);
+        card.append(headingRow, location, description, programs, tuition);
+        if (university.fee_url) {
+          const feeLink = document.createElement("a");
+          feeLink.href = university.fee_url;
+          feeLink.target = "_blank";
+          feeLink.rel = "noopener noreferrer";
+          feeLink.textContent = ({en:"Official tuition information ↗", uz:"Rasmiy to‘lov ma’lumotlari ↗", ru:"Официальная информация о стоимости ↗"})[currentLanguage] || "Official tuition information ↗";
+          card.append(feeLink, document.createElement("br"));
+        }
+        card.append(more);
         results.append(card);
       }
     }
