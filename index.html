@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Search German universities and explore information for prospective applicants.">
+  <meta name="description" content="Search universities in Germany and Italy and explore information for prospective applicants.">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="University Guide | Germany">
-  <meta property="og:description" content="Search German universities and explore programs and application information.">
+  <meta property="og:title" content="University Guide | Germany &amp; Italy">
+  <meta property="og:description" content="Search universities in Germany and Italy and explore programs and application information.">
   <meta property="og:url" content="https://ulashovsherali6-prog.github.io/university-guide/">
   <link rel="canonical" href="https://ulashovsherali6-prog.github.io/university-guide/">
-  <title>University Guide | Germany</title>
+  <title>University Guide | Germany &amp; Italy</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
   <style>
     :root {
@@ -166,9 +166,8 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html" data-i18n="brand">University Guide</a>
-    <a href="italy.html" aria-label="Explore public universities in Italy" style="color:#a8ceff;font-weight:750;text-decoration:none;white-space:nowrap">🇮🇹 Italy</a>
     <div class="topbar-tools">
-      <span class="topbar-note" data-i18n="headerNote">Explore study options in Germany</span>
+      <span class="topbar-note" data-i18n="headerNote">Explore study options in Germany and Italy</span>
       <label class="language-picker" for="languageSelect">
         <span data-i18n="language">Language</span>
         <select id="languageSelect" aria-label="Language">
@@ -303,6 +302,7 @@
           <button id="searchButton" type="submit" data-i18n="searchButton">Search</button>
         </form>
         <div class="university-filters" aria-label="Filter universities">
+          <label><span data-i18n="filterCountry">Country</span> <select id="filterCountry"><option value="" data-i18n="allCountries">All countries</option><option value="Germany" data-i18n="germany">Germany</option><option value="Italy" data-i18n="italy">Italy</option></select></label>
           <label><span data-i18n="filterCity">City</span> <select id="filterCity"><option value="">All cities</option></select></label>
           <label><span data-i18n="filterRegion">Region</span> <select id="filterRegion"><option value="">All regions</option></select></label>
           <label><span data-i18n="filterSubject">Study subject</span> <select id="filterProgram"><option value="" data-i18n="allSubjects">All subjects</option><option value="Computer Science">Computer Science</option><option value="Engineering">Engineering</option><option value="Medicine">Medicine</option><option value="Business">Business</option><option value="Law">Law</option><option value="Physics">Physics</option><option value="Biology">Biology</option><option value="Architecture">Architecture</option><option value="Humanities">Humanities</option><option value="Economics">Economics</option></select></label>
@@ -328,8 +328,8 @@
     const results = document.getElementById("results");
     const translations = {
       en: {
-        filterCity: "City", filterRegion: "Region", filterSubject: "Study subject", allCities: "All cities", allRegions: "All regions", allSubjects: "All subjects", clearFilters: "Clear filters", viewDetails: "View university details →",
-        brand: "University Guide", headerNote: "Explore study options in Germany", language: "Language",
+        filterCountry: "Country", allCountries: "All countries", germany: "Germany", italy: "Italy", filterCity: "City", filterRegion: "Region", filterSubject: "Study subject", allCities: "All cities", allRegions: "All regions", allSubjects: "All subjects", clearFilters: "Clear filters", viewDetails: "View university details →",
+        brand: "University Guide", headerNote: "Explore study options in Germany and Italy", language: "Language",
         eyebrow: "Plan your next step", pageTitle: "Find a university that fits your plans.",
         intro: "Search university profiles, compare key application information, and follow official links for the latest requirements.",
         account: "Account", accountHint: "Sign in or create an account. University information is public.",
@@ -370,8 +370,8 @@
         universitySavedCount: "university saved."
       },
       uz: {
-        filterCity: "Shahar", filterRegion: "Hudud", filterSubject: "Ta’lim yo‘nalishi", allCities: "Barcha shaharlar", allRegions: "Barcha hududlar", allSubjects: "Barcha yo‘nalishlar", clearFilters: "Filtrlarni tozalash", viewDetails: "Universitet haqida batafsil →",
-        brand: "Universitetlar qo‘llanmasi", headerNote: "Germaniyada ta’lim imkoniyatlarini o‘rganing", language: "Til",
+        filterCountry: "Mamlakat", allCountries: "Barcha mamlakatlar", germany: "Germaniya", italy: "Italiya", filterCity: "Shahar", filterRegion: "Hudud", filterSubject: "Ta’lim yo‘nalishi", allCities: "Barcha shaharlar", allRegions: "Barcha hududlar", allSubjects: "Barcha yo‘nalishlar", clearFilters: "Filtrlarni tozalash", viewDetails: "Universitet haqida batafsil →",
+        brand: "Universitetlar qo‘llanmasi", headerNote: "Germaniya va Italiyada ta’lim imkoniyatlarini o‘rganing", language: "Til",
         eyebrow: "Keyingi qadamingizni rejalashtiring", pageTitle: "Rejalaringizga mos universitetni toping.",
         intro: "Universitetlar haqidagi ma’lumotlarni qidiring, ariza topshirish shartlarini solishtiring va eng yangi ma’lumotlar uchun rasmiy havolalardan foydalaning.",
         account: "Hisob", accountHint: "Universitetlar haqidagi ma’lumotlar hammaga ochiq. Hisobga kiring yoki yangi hisob yarating.",
@@ -412,8 +412,8 @@
         universitySavedCount: "ta universitet saqlandi."
       },
       ru: {
-        filterCity: "Город", filterRegion: "Регион", filterSubject: "Направление обучения", allCities: "Все города", allRegions: "Все регионы", allSubjects: "Все направления", clearFilters: "Сбросить фильтры", viewDetails: "Подробнее об университете →",
-        brand: "Справочник университетов", headerNote: "Изучайте возможности обучения в Германии", language: "Язык",
+        filterCountry: "Страна", allCountries: "Все страны", germany: "Германия", italy: "Италия", filterCity: "Город", filterRegion: "Регион", filterSubject: "Направление обучения", allCities: "Все города", allRegions: "Все регионы", allSubjects: "Все направления", clearFilters: "Сбросить фильтры", viewDetails: "Подробнее об университете →",
+        brand: "Справочник университетов", headerNote: "Изучайте возможности обучения в Германии и Италии", language: "Язык",
         eyebrow: "Планируйте следующий шаг", pageTitle: "Найдите университет, который вам подходит.",
         intro: "Ищите информацию об университетах, сравнивайте условия поступления и переходите по официальным ссылкам, чтобы узнать актуальные требования.",
         account: "Аккаунт", accountHint: "Информация об университетах открыта всем. Войдите или создайте аккаунт.",
@@ -460,6 +460,7 @@
     let isAdmin = false;
     let currentLanguage = "en";
     let latestUniversities = [];
+    const italianUniversities = [["University of Bologna","Bologna","https://www.unibo.it/en"],["Sapienza University of Rome","Rome","https://www.uniroma1.it/en"],["University of Padua","Padua","https://www.unipd.it/en/"],["University of Milan","Milan","https://www.unimi.it/en"],["University of Pisa","Pisa","https://www.unipi.it/en/"],["University of Turin","Turin","https://en.unito.it/"],["University of Florence","Florence","https://www.unifi.it/en"],["University of Naples Federico II","Naples","https://www.unina.it/"],["University of Trento","Trento","https://www.unitn.it/en"],["Politecnico di Milano","Milan","https://www.polimi.it/en"]].map(([name, city, official_url]) => ({name, city, country: "Italy", official_url, isItalyListing: true}));
 
     function t(key, values) {
       let text = translations[currentLanguage][key] || translations.en[key] || key;
@@ -476,7 +477,7 @@
       document.documentElement.lang = currentLanguage;
       document.title = currentLanguage === "uz"
         ? "Universitetlar qo‘llanmasi | Germaniya"
-        : currentLanguage === "ru" ? "Справочник университетов | Германия" : "University Guide | Germany";
+        : currentLanguage === "ru" ? "Справочник университетов | Германия" : "University Guide | Germany & Italy";
       document.getElementById("languageSelect").value = currentLanguage;
       document.querySelectorAll("[data-i18n]").forEach((element) => {
         element.textContent = t(element.dataset.i18n);
@@ -602,10 +603,11 @@
       }
     }
     function filteredUniversities() {
+      const country = document.getElementById("filterCountry").value;
       const city = document.getElementById("filterCity").value;
       const region = document.getElementById("filterRegion").value;
       const program = document.getElementById("filterProgram").value.toLowerCase();
-      return latestUniversities.filter(u => (!city || u.city === city) && (!region || u.region === region) && (!program || (u.programs || "").toLowerCase().includes(program)));
+      return latestUniversities.filter(u => (!country || u.country === country) && (!city || u.city === city) && (!region || u.region === region) && (!program || (u.programs || "").toLowerCase().includes(program)));
     }
     function applyUniversityFilters() {
       const visible = filteredUniversities();
@@ -613,9 +615,9 @@
       const countLabel = visible.length === 1 ? t("universityCountOne") : t("universityCountMany");
       showMessage(searchMsg, visible.length + " " + countLabel, "success");
     }
-    document.addEventListener("change", e => { if (["filterCity","filterRegion","filterProgram"].includes(e.target.id)) applyUniversityFilters(); });
+    document.addEventListener("change", e => { if (e.target.id === "filterCountry") { document.getElementById("filterCity").value = ""; document.getElementById("filterRegion").value = ""; } if (["filterCountry","filterCity","filterRegion","filterProgram"].includes(e.target.id)) applyUniversityFilters(); });
     document.getElementById("clearUniversityFilters").addEventListener("click", () => {
-      for (const id of ["filterCity","filterRegion","filterProgram"]) document.getElementById(id).value = "";
+      for (const id of ["filterCountry","filterCity","filterRegion","filterProgram"]) document.getElementById(id).value = "";
       applyUniversityFilters();
     });
     function renderUniversities(universities) {
@@ -634,7 +636,7 @@
 
         const title = document.createElement("h3");
         const link = document.createElement("a");
-        link.href = "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city) + "&lang=" + encodeURIComponent(currentLanguage);
+        link.href = university.isItalyListing ? university.official_url : "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city) + "&lang=" + encodeURIComponent(currentLanguage);
         link.textContent = university.name;
         link.className = "university-profile-link";
         link.target = "_blank";
@@ -664,7 +666,7 @@
         more.className = "profile-button";
         more.target = "_blank";
         more.rel = "noopener noreferrer";
-        more.textContent = t("viewDetails");
+        more.textContent = university.isItalyListing ? t("officialWebsite") + " ↗" : t("viewDetails");
         const tuition = document.createElement("p");
         tuition.className = "university-tuition";
         tuition.textContent = t("tuitionDetail") + ": " + ((window.universityCatalog?.text("tuition",university.tuition,currentLanguage) ?? university.tuition) || t("notProvided"));
@@ -687,12 +689,17 @@
         const { data, error } = await db.rpc(searchFunction, { search_term: searchTerm });
         if (requestId !== activeSearch) return;
         if (error) throw error;
-        latestUniversities = data || [];
+        const term = searchTerm.toLocaleLowerCase();
+        const localMatches = italianUniversities.filter(u => [u.name, u.city, u.country].some(value => value.toLocaleLowerCase().includes(term)));
+        latestUniversities = [...(data || []), ...localMatches.filter(u => !(data || []).some(row => row.name === u.name && row.city === u.city))];
         updateUniversityFilters(latestUniversities);
         applyUniversityFilters();
       } catch (error) {
         if (requestId !== activeSearch) return;
-        latestUniversities = [];
+        const term = searchTerm.toLocaleLowerCase();
+        latestUniversities = italianUniversities.filter(u => [u.name, u.city, u.country].some(value => value.toLocaleLowerCase().includes(term)));
+        updateUniversityFilters(latestUniversities);
+        renderUniversities(filteredUniversities());
         showMessage(searchMsg, t("searchError", { error: error.message }), "error");
       } finally {
         if (requestId === activeSearch) setBusy(searchButton, false);
