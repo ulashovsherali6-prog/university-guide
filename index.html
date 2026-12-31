@@ -639,7 +639,7 @@
 
         const title = document.createElement("h3");
         const link = document.createElement("a");
-        link.href = university.isItalyListing ? university.official_url : "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city) + "&lang=" + encodeURIComponent(currentLanguage);
+        link.href = "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city) + "&lang=" + encodeURIComponent(currentLanguage);
         link.textContent = university.name;
         link.className = "university-profile-link";
         link.target = "_blank";
@@ -669,7 +669,7 @@
         more.className = "profile-button";
         more.target = "_blank";
         more.rel = "noopener noreferrer";
-        more.textContent = university.isItalyListing ? t("officialWebsite") + " ↗" : t("viewDetails");
+        more.textContent = t("viewDetails");
         const tuition = document.createElement("p");
         tuition.className = "university-tuition";
         tuition.textContent = t("tuitionDetail") + ": " + ((window.universityCatalog?.text("tuition",university.tuition,currentLanguage) ?? university.tuition) || t("notProvided"));
