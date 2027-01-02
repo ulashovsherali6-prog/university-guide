@@ -290,11 +290,26 @@ const guideEvidence = [
  },
  {
   "name": "RPTU University Kaiserslautern-Landau",
+  "sem": [
+   381.8,
+   "https://rptu.de/en/studies/during-studies/re-registration",
+   "S27"
+  ],
   "dates": [
-   "MSc Computer Science",
+   "MSc Computer Science · Winter 2027/28 / Summer 2028",
    "—",
    "30.04.2027 / 31.10.2027",
    "https://applymsc.cs.rptu.de/"
+  ],
+  "degrees": [
+   [
+    "M.Sc. Computer Science",
+    "0",
+    "381.80",
+    "Winter 2027/28 · deadline 30.04.2027 · Summer 2028 · deadline 31.10.2027",
+    "https://applymsc.cs.rptu.de/",
+    "Assessment fee: €60 for review of foreign qualifications; exemptions apply. Semester contribution shown is for summer 2027 at the Kaiserslautern campus."
+   ]
   ]
  },
  {
@@ -328,6 +343,13 @@ const guideEvidence = [
    "https://www.tum.de/en/studies/fees-and-financial-aid/scholarships/tum-scholarships/deutschlandstipendium/application/"
   ],
   "degrees": [
+   [
+    "B.Sc. Informatics",
+    "3,400",
+    "97.00",
+    "Winter 2027/28 · 15.05. – 15.07.",
+    "https://www.tum.de/en/studies/degree-programs/detail/informatics-bachelor-of-science-bsc"
+   ],
    [
     "M.Sc. Informatics",
     "6,800",
@@ -1354,11 +1376,11 @@ function renderEvidence(row, language, h, strings, validUrl) {
     const box=el("programDetails");panel("programDetails").hidden=false;
     const filter=document.createElement("input");filter.type="search";filter.placeholder=t("Find a degree","Dastur qidirish","Найти программу");filter.setAttribute("aria-label",filter.placeholder);
     box.append("W = "+winter+" · S = "+summer+" · "+term+" · "+t("Application windows for both groups","Har ikki guruh uchun ariza muddati","Сроки подачи для обеих групп"),filter);
-    for(const [name,price,contribution,dates,url] of r.degrees){
+    for(const [name,price,contribution,dates,url,extraFee] of r.degrees){
       const card=document.createElement("details"),title=document.createElement("summary"),body=document.createElement("p"),a=document.createElement("a");
       const period=price.endsWith("000")?t("before winter 2027/28","2027/28 qishigacha","до зимы 2027/28"):winter+" 2027/28";
       title.textContent=name+" · €"+price+" ("+non+", "+period+")";
-      body.textContent=period+" · "+eu+" €0 · "+non+" €"+price+" / "+term+"\n"+strings[8]+" €"+contribution+"\n"+dates;
+      body.textContent=period+" · "+eu+" €0 · "+non+" €"+price+" / "+term+"\n"+strings[8]+" €"+contribution+"\n"+dates+(extraFee?"\n"+extraFee:"");
       a.href=url;a.textContent=source+" ↗";a.target="_blank";a.rel="noopener noreferrer";card.append(title,body,a);box.append(card);
     }
     filter.oninput=()=>box.querySelectorAll("details").forEach(d=>d.hidden=!d.querySelector("summary").textContent.toLowerCase().includes(filter.value.trim().toLowerCase()));
