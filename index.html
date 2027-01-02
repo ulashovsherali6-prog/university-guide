@@ -316,7 +316,7 @@
       </section>
     </div>
   </main>
-  <footer data-i18n="footer">Application details can change. Confirm deadlines, fees, and requirements with each university.</footer>
+  <footer data-i18n="footer">Admission details can change. Source links and checked dates are shown with available program information.</footer>
 
   <script src="catalog-localization.js?v=20261229"></script>
   <script>
@@ -684,7 +684,7 @@
         const charge=pick("Semester fee","Semestr yig‘imi","Семестровый взнос"),initial=pick("First instalment","Birinchi to‘lov","Первый взнос");
         let preview=university.isItalyListing?italianText(university,"programs",currentLanguage):(window.universityCatalog?.text("programs",university.programs,currentLanguage)??university.programs);
         if(code===79){
-          preview=pick("Law · Computer Science · Information Engineering","Huquq · Informatika · Axborot muhandisligi","Право · Информатика · Информационная инженерия");
+          preview=pick("CEILS · Computer Science · Information Engineering","CEILS · Informatika · Axborot muhandisligi","CEILS · Информатика · Информационная инженерия");
           if(!headingRow.querySelector(".university-ranking")){
             const badge=document.createElement("span");badge.className="university-ranking";badge.textContent="QS 2027 #438";headingRow.append(badge);
           }
@@ -709,7 +709,7 @@
           76:initial+" €156 · 2026/27",
           77:pick("Open master’s · apply by 5 Feb 2027 (round 1)","Ochiq magistratura · 1-bosqich 05.02.2027 gacha","Открытая магистратура · 1-й этап до 05.02.2027"),
           78:"DIGISOC · €2,000 / "+year+" · 2027/28",
-          79:pick("CEILS · Non-EU abroad","CEILS · YI tashqarisidan","CEILS · вне ЕС из-за рубежа")+" €400–5,500 / "+year+" · 2027/28",
+          79:pick("Deadlines Mar / Apr · €400–5,500 / year · English B2","Muddatlar mar / apr · €400–5 500 / yil · Ingliz tili B2","Сроки март / апрель · €400–5 500 / год · Английский B2"),
           80:initial+" €880.04 · 2026/27"
         }[code];
         const summary=amount||(zero==="BW"?"EU/EEA €0 · Non-EU/EEA €1,500 / "+term:zero?(t("tuitionDetail")+" · "+((zero==="*"||zero==="~")?pick("Standard tuition","Standart kontrakt","Базовая плата"):zero)+" · €0 / "+term):"");
