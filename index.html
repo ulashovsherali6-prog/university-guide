@@ -699,6 +699,7 @@
         const fixed=pick("Fixed fee","Qat’iy yig‘im","Фиксированный сбор");
         const amount={
           10:"Non-EU · BA/BSc €1,000–3,000 / "+term+" · 2027",
+          27:pick("MSc Computer Science · international · 30 Apr 2027","MSc Computer Science · xalqaro qabul · 30.04.2027","MSc Computer Science · иностранцы · 30.04.2027"),
           31:"BSc Informatics · EU €0 · Non-EU €3,400 / "+term+" · 2027/28",
           71:fixed+" €157.04 + "+t("tuitionDetail")+" · 2026/27",
           72:pick("International bands","Xalqaro tariflar","Международные тарифы")+" €300–1,500 / "+year+" · 2026/27",
@@ -711,7 +712,7 @@
           79:pick("CEILS · Non-EU abroad","CEILS · YI tashqarisidan","CEILS · вне ЕС из-за рубежа")+" €400–5,500 / "+year+" · 2027/28",
           80:initial+" €880.04 · 2026/27"
         }[code];
-        const summary=amount||(zero==="BW"?"EU/EEA €0 · Non-EU/EEA €1,500 / "+term:zero?((zero==="*"||zero==="~")?pick("Standard tuition","Standart kontrakt","Базовая плата"):zero)+" · €0 / "+term:"");
+        const summary=amount||(zero==="BW"?"EU/EEA €0 · Non-EU/EEA €1,500 / "+term:zero?(t("tuitionDetail")+" · "+((zero==="*"||zero==="~")?pick("Standard tuition","Standart kontrakt","Базовая плата"):zero)+" · €0 / "+term):"");
         tuition.textContent=summary;
         card.append(headingRow,location);
         if(subject)card.append(programs);
