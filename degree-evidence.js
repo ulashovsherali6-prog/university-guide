@@ -1,7 +1,12 @@
 const guideEvidence = [
  {
   "name": "Bauhaus-Universität Weimar",
-  "zero": "MA Media Ecologies",
+  "entrySource": "https://www.uni-weimar.de/en/studies/degree-programmes/media-ecologies-ma/",
+  "entry": [
+   "M.A. Media Ecologies · A relevant bachelor’s degree (180 ECTS) with an above-average grade of at least 2.3; English CEFR B2; and an English-language motivation letter (about 1–2 pages). No German or prior work experience is required.",
+   "M.A. Media Ecologies · Tegishli yo‘nalishda 180 ECTS bakalavr diplomi, kamida 2.3 (yaxshi) natija; ingliz tili CEFR B2; ingliz tilida taxminan 1–2 betlik motivatsiya xati. Nemis tili va oldingi ish tajribasi talab qilinmaydi.",
+   "M.A. Media Ecologies · Диплом бакалавра по смежной специальности (180 ECTS) с оценкой не ниже 2,3; английский CEFR B2; мотивационное письмо на английском примерно на 1–2 страницы. Немецкий язык и предыдущий опыт работы не требуются."
+  ],  "zero": "MA Media Ecologies",
   "fee": "https://www.uni-weimar.de/en/university/faculties/media/chairs/media-studies/professur-fuer-medientheorie-und-wissenschaftsgeschichte/media-ecologies/",
   "program": "https://www.uni-weimar.de/en/studies/degree-programmes/",
   "apply": "https://www.uni-weimar.de/en/studies/application/",
@@ -936,7 +941,12 @@ const guideEvidence = [
  },
  {
   "name": "University of Augsburg",
-  "zero": "MSc Data Science",
+  "entrySource": "https://www.uni-augsburg.de/en/fakultaet/fai/informatik/studienangebot/msc-dsc/",
+  "entry": [
+   "M.Sc. Data Science · Bachelor’s in Computer Science, Mathematics, Data Science or a related field; overall grade 2.7 or better; and a subject-aptitude assessment. The program expects prior credits in calculus, linear algebra, programming, practical programming, algorithms/numerical methods, discrete structures/databases/data engineering, and data science or machine learning. English CEFR B2; German is not required. Applicants close to graduation may apply after completing at least 85% of bachelor credits if the other conditions are met.",
+   "M.Sc. Data Science · Kompyuter fanlari, matematika, Data Science yoki yaqin yo‘nalishda bakalavr; umumiy baho kamida 2.7; fan bo‘yicha layoqat baholashi. Oldingi o‘qishda analiz, chiziqli algebra, dasturlash, amaliy dasturlash, algoritmlar/sonli usullar, diskret tuzilmalar/ma’lumotlar bazasi/data engineering va data science yoki machine learning kreditlari bo‘lishi kerak. Ingliz tili CEFR B2; nemis tili talab qilinmaydi. Bitirayotganlar boshqa shartlarni bajarsa, bakalavr kreditlarining kamida 85 foizi tugagach ariza berishi mumkin.",
+   "M.Sc. Data Science · Степень бакалавра по информатике, математике, Data Science или смежной области; средний балл не хуже 2,7; оценка предметной пригодности. Требуются ранее изученные курсы по анализу, линейной алгебре, программированию и практическому программированию, алгоритмам/численным методам, дискретным структурам/базам данных/data engineering, Data Science или машинному обучению. Английский CEFR B2; немецкий не требуется. Студенты на завершающем этапе могут подать заявку после выполнения минимум 85% бакалаврских кредитов при соблюдении остальных условий."
+  ],  "zero": "MSc Data Science",
   "fee": "https://www.uni-augsburg.de/en/fakultaet/fai/informatik/studienangebot/msc-dsc/",
   "sem": [
    185.25,
