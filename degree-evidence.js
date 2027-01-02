@@ -4,7 +4,13 @@ const guideEvidence = [
   "zero": "MA Media Ecologies",
   "fee": "https://www.uni-weimar.de/en/university/faculties/media/chairs/media-studies/professur-fuer-medientheorie-und-wissenschaftsgeschichte/media-ecologies/",
   "program": "https://www.uni-weimar.de/en/studies/degree-programmes/",
-  "apply": "https://www.uni-weimar.de/en/studies/application/"
+  "apply": "https://www.uni-weimar.de/en/studies/application/",
+  "dates": [
+   "MA Media Ecologies",
+   "30.09 / —",
+   "15.07 / —",
+   "https://www.uni-weimar.de/en/university/faculties/media/chairs/media-studies/professur-fuer-medientheorie-und-wissenschaftsgeschichte/media-ecologies/"
+  ]
  },
  {
   "name": "Bielefeld University",
@@ -98,6 +104,12 @@ const guideEvidence = [
    409.3,
    "https://www.uni-frankfurt.de/en/studium/studienorganisation/studierendenservice/studium-weiterfuehren-beenden",
    "S27"
+  ],
+  "dates": [
+   "MSc Management Science",
+   "15.05 / —",
+   "15.05 / —",
+   "https://www.wiwi.uni-frankfurt.de/en/study/study-programs/master/master-in-management-science/application"
   ]
  },
  {
@@ -148,7 +160,13 @@ const guideEvidence = [
    "https://www.studium.uni-mainz.de/mein-studium/studienorganisation/rueckmeldung/",
    "S27"
   ],
-  "apply": "https://www.studium.uni-mainz.de/en/during-your-studies/dates-and-deadlines/"
+  "apply": "https://www.studium.uni-mainz.de/en/during-your-studies/dates-and-deadlines/",
+  "dates": [
+   "MA Turkologie",
+   "01.09 / 01.03",
+   "01.09 / 01.03",
+   "https://www.turkologie.uni-mainz.de/m-a-turkologie/"
+  ]
  },
  {
   "name": "Karlsruhe Institute of Technology",
@@ -160,9 +178,15 @@ const guideEvidence = [
   "zero": "MSc Electrical and Information Engineering",
   "fee": "https://www.uni-kiel.de/en/tf/study/msc-eie",
   "sem": [
-   254,
-   "https://www.uni-kiel.de/gf-praesidium/de/recht/amtl-bekannt/ordner-amtliche-bekanntmachung-2026/98-aenderungssatzung-beitragssatzung-studierendenschaft-cau.pdf/at_download/file#page=1",
+   403,
+   "https://asta.uni-kiel.de/en/service/semesterbeitrag/",
    "S27"
+  ],
+  "dates": [
+   "MSc Electrical and Information Engineering",
+   "01.02–03.03.2027 / —",
+   "01.02–03.03.2027 / —",
+   "https://www.uni-kiel.de/en/tf/study/msc-eie"
   ]
  },
  {
@@ -173,6 +197,12 @@ const guideEvidence = [
    478.16,
    "https://www.uni-hannover.de/?id=8044",
    "S27"
+  ],
+  "dates": [
+   "MSc AI-driven Mechatronics and Robotics",
+   "15.07 / 15.01",
+   "31.05 / 30.11",
+   "https://www.maschinenbau.uni-hannover.de/studium/studiengaenge/maststudiengaenge/ai-driven-mechatronics-and-robotics"
   ]
  },
  {
@@ -191,7 +221,13 @@ const guideEvidence = [
   "name": "Ludwig Maximilian University (LMU) Munich",
   "zero": "MSc Economics",
   "fee": "https://www.econ.lmu.de/en/study/master-in-economics/master-of-science-in-economics/",
-  "apply": "https://www.lmu.de/en//study/important-contacts/office-of-the-university-registrar/application-dates-and-deadlines/"
+  "apply": "https://www.lmu.de/en//study/important-contacts/office-of-the-university-registrar/application-dates-and-deadlines/",
+  "dates": [
+   "MSc Economics",
+   "30.04 / —",
+   "30.04 / —",
+   "https://www.econ.lmu.de/en/study/master-in-economics/master-of-science-in-economics/application/"
+  ]
  },
  {
   "name": "Martin Luther University Halle-Wittenberg",
@@ -203,7 +239,13 @@ const guideEvidence = [
    "S27"
   ],
   "program": "https://www.wiwi.uni-halle.de/studienangebot/",
-  "apply": "https://www.uni-halle.de/ssc/bewerbungsinformationen/ba-ma-studium/?lang=en"
+  "apply": "https://www.uni-halle.de/ssc/bewerbungsinformationen/ba-ma-studium/?lang=en",
+  "dates": [
+   "MA Anglo-American Literature, Language and Culture",
+   "31.08 / —",
+   "15.06 / —",
+   "https://studienangebot.uni-halle.de/anglo-american-literature-language-and-culture-master-120.pdf#page=4"
+  ]
  },
  {
   "name": "Osnabrück University",
@@ -923,6 +965,12 @@ const guideEvidence = [
    355.65,
    "https://studsek.uni-koeln.de/studium/rueckmeldung__semesterbeitrag/uebersicht_semesterbeitraege_seit_dem_sommersemester_2015/index_ger.html",
    "S27"
+  ],
+  "dates": [
+   "MSc International Management (CEMS)",
+   "31.03 / —",
+   "31.03 / —",
+   "https://wiso.uni-koeln.de/en/studies/application/master/master-international-management-cems-mim"
   ]
  },
  {
@@ -941,7 +989,11 @@ const guideEvidence = [
   "name": "University of Düsseldorf",
   "zero": "MSc Translational Neuroscience",
   "fee": "https://www.translationalneuroscience.hhu.de/about-translational-neuroscience",
-  "apply": "https://www.hhu.de/en/studies/translate-to-english-bewerbung-und-einschreibung/application-of-prospective-students-from-abroad/application-as-a-foreign-student"
+  "apply": "https://www.hhu.de/en/studies/translate-to-english-bewerbung-und-einschreibung/application-of-prospective-students-from-abroad/application-as-a-foreign-student",
+  "aid": [
+   "",
+   "https://www.hhu.de/deutschlandstipendium"
+  ]
  },
  {
   "name": "University of Erfurt",
@@ -1030,7 +1082,7 @@ const guideEvidence = [
  },
  {
   "name": "University of Leipzig",
-  "zero": "MSc Quantitative Economics",
+  "zero": "MSc Quantitative Economics for Sustainability",
   "fee": "https://www.wifa.uni-leipzig.de/en/degree-programme/study-programmes/masters-degree-in-quantitative-economics-for-sustainability",
   "sem": [
    332.3,
@@ -1079,7 +1131,13 @@ const guideEvidence = [
   "name": "University of Oldenburg",
   "zero": "BSc Physics",
   "fee": "https://uol.de/en/physics/international-study-programs/bsc-physics",
-  "apply": "https://uol.de/en/students/application/application-and-registration-deadlines"
+  "apply": "https://uol.de/en/students/application/application-and-registration-deadlines",
+  "dates": [
+   "BSc Physics",
+   "15.10 / —",
+   "15.10 / —",
+   "https://uol.de/en/course-of-study/physik-fach-bachelor-135"
+  ]
  },
  {
   "name": "University of Passau",
@@ -1090,7 +1148,13 @@ const guideEvidence = [
    "https://www.uni-passau.de/kosten-finanzierung/semesterbeitrag",
    "S27"
   ],
-  "program": "https://www.uni-passau.de/en/degrees"
+  "program": "https://www.uni-passau.de/en/degrees",
+  "dates": [
+   "MSc Computer Science",
+   "31.05 / 15.12",
+   "31.05 / 15.12",
+   "https://www.uni-passau.de/en/apply/apply-with-intl-qualifications/"
+  ]
  },
  {
   "name": "University of Potsdam",
@@ -1274,25 +1338,27 @@ function renderEvidence(row, language, h, strings, validUrl) {
     link("semester_fee",source,url);
   }
   if(r.dates){
-    const [title,e,n,url]=r.dates, foreign=[24,25].includes(id);
-    write("deadline",title+" · "+winter+" / "+summer+"\n"+(foreign?t("German degree","Germaniya diplomi","Диплом Германии"):"EU")+" "+e+"\n"+(foreign?t("Foreign degree","Xorijiy diplom","Иностранный диплом"):"Non-EU")+" "+n+([25,58].includes(id)?" · uni-assist":"")+(id===30?" · C1 English":id===54?" · 180 ECTS · DE + EN":""));
-    link("deadline",title,url);
+    const [title,e,n,url]=r.dates, foreign=[23,24,25].includes(id);
+    const scope=({0:t("Degree from EU","YI diplomi","Диплом ЕС"),19:"uni-assist",27:t("International applicants","Xorijiy abituriyentlar","Иностранные кандидаты"),62:t("Foreign qualification","Xorijiy diplom","Иностранный диплом")})[id];
+    write("deadline",title+" · "+winter+" / "+summer+"\n"+(scope|| (foreign?t("German degree","Germaniya diplomi","Диплом Германии"):"EU"))+" "+(id===27?n:e)+([19,27,62].includes(id)?"":"\n"+(id===0?t("Degree from outside EU","YIdan tashqaridagi diplom","Диплом вне ЕС"):foreign?t("Foreign degree","Xorijiy diplom","Иностранный диплом"):"Non-EU")+" "+n)+([20,45].includes(id)?t("\nForeign degree: request the uni-assist VPD at least 8 weeks before the deadline.","\nXorijiy diplom bilan uni-assist VPD uchun kamida 8 hafta oldin ariza bering.","\nС иностранным дипломом запросите VPD в uni-assist минимум за 8 недель."):"")+([23,25,58].includes(id)?" · uni-assist":"")+(id===30?" · C1 English":id===54?" · 180 ECTS · DE + EN":""));
+    if(url!==r.fee)link('deadline',title,url);
   }
   if(id===10)write("tuition",summer+" 2027 · "+t("New entrants and changes of subject","Yangi talabalar va yo‘nalishni o‘zgartirganlar","Новые студенты и меняющие специальность")+"\nNon-EU · "+term+"\nBA/BSc €1,000 / 2,000 / 3,000\nMA/MSc €2,000 / 4,000 / 6,000");
   if(r.aid){
-    write("scholarships","Deutschlandstipendium · "+(id===31?t("€300/month. Bachelor’s and master’s students and incoming school graduates can apply in summer 2027.","Oyiga €300. Bakalavr, magistr va maktab bitiruvchilari 2027-yil yozida ariza berishi mumkin.","€300 в месяц. Студенты бакалавриата, магистратуры и поступающие выпускники школ могут подать заявку летом 2027 года."):t("Online application","Onlayn ariza","Онлайн-заявка")+" "+r.aid[0]));
+    write("scholarships","Deutschlandstipendium · "+(id===47?t('Apply from 1 July 2027 until 31 August for current students or 15 September for new first-semester and incoming master’s students.','2027-yil 1-iyuldan 31-avgustgacha, yangi talabalar va boshqa OTMdan kelgan magistrlar uchun 15-sentabrgacha.','С 1 июля по 31 августа 2027 года, для первокурсников и поступающих в магистратуру из других вузов до 15 сентября.'):id===31?t("€300/month. Bachelor’s and master’s students and incoming school graduates can apply in summer 2027.","Oyiga €300. Bakalavr, magistr va maktab bitiruvchilari 2027-yil yozida ariza berishi mumkin.","€300 в месяц. Студенты бакалавриата, магистратуры и поступающие выпускники школ могут подать заявку летом 2027 года."):t("Online application","Onlayn ariza","Онлайн-заявка")+" "+r.aid[0]));
     link("scholarships","Deutschlandstipendium",r.aid[1]);
   }
   if(r.degrees){
-    write("tuition",winter+" 2027/28 · "+eu+" €0\n"+non+" · "+t("New entrants pay the rate listed for each degree below unless exempt. Earlier cohorts retain their entry rate.","Yangi talabalar uchun narxlar quyida. Imtiyozlar mavjud. Avvalgi talabalar eski stavkada qoladi.","Тарифы для новых студентов приведены ниже. Есть льготы. Ранее поступившие сохраняют свою ставку."));
+    write("tuition",winter+" 2027/28 · "+eu+" €0\n"+non+" · "+t("Rates for new entrants unless exempt. Earlier cohorts retain their entry rate. Older rates are marked separately.","Yangi talabalar uchun narxlar quyida. Imtiyozlar mavjud. Avvalgi talabalar eski stavkada qoladi.","Тарифы для новых студентов приведены ниже. Есть льготы. Ранее поступившие сохраняют свою ставку."));
     write("semester_fee",t("Listed separately for each campus below.","Quyida har bir kampus uchun alohida ko‘rsatilgan.","Ниже для каждого кампуса указан отдельный взнос."));
     const box=el("programDetails");panel("programDetails").hidden=false;
     const filter=document.createElement("input");filter.type="search";filter.placeholder=t("Find a degree","Dastur qidirish","Найти программу");filter.setAttribute("aria-label",filter.placeholder);
     box.append("W = "+winter+" · S = "+summer+" · "+term+" · "+t("Application windows for both groups","Har ikki guruh uchun ariza muddati","Сроки подачи для обеих групп"),filter);
     for(const [name,price,contribution,dates,url] of r.degrees){
       const card=document.createElement("details"),title=document.createElement("summary"),body=document.createElement("p"),a=document.createElement("a");
-      title.textContent=name+" · €"+price+" ("+non+")";
-      body.textContent=eu+" €0 · "+non+" €"+price+" / "+term+"\n"+strings[8]+" €"+contribution+"\n"+dates;
+      const period=price.endsWith("000")?t("before winter 2027/28","2027/28 qishigacha","до зимы 2027/28"):winter+" 2027/28";
+      title.textContent=name+" · €"+price+" ("+non+", "+period+")";
+      body.textContent=period+" · "+eu+" €0 · "+non+" €"+price+" / "+term+"\n"+strings[8]+" €"+contribution+"\n"+dates;
       a.href=url;a.textContent=source+" ↗";a.target="_blank";a.rel="noopener noreferrer";card.append(title,body,a);box.append(card);
     }
     filter.oninput=()=>box.querySelectorAll("details").forEach(d=>d.hidden=!d.querySelector("summary").textContent.toLowerCase().includes(filter.value.trim().toLowerCase()));
@@ -1315,14 +1381,14 @@ function renderEvidence(row, language, h, strings, validUrl) {
     write("description",t("Founded in 1962 in Trento, Italy, the university opened Italy’s first sociology faculty. Other fields include computer science, information engineering and law.","1962-yilda Italiyaning Trento shahrida tashkil etilgan. Italiyadagi ilk sotsiologiya fakulteti shu yerda ochilgan. Informatika, axborot muhandisligi va huquq ham o‘qitiladi.","Основан в Тренто, Италия, в 1962 году. Здесь появился первый в Италии факультет социологии. Среди направлений также информатика, информационная инженерия и право.")+"\nQS World University Rankings 2027 · #438");
     link("description",t("History","Tarix","История"),history);link("description","QS 2027",rank);
     write("programs","Bachelor · Comparative, European and International Legal Studies (CEILS) · Computer Science · Information Engineering · Biomolecular Sciences and Technology");
-    write("tuition",t("Bachelor’s · EU and equivalent, current ISEE scale","Bakalavr · YI va tenglashtirilganlar, joriy ISEE","Бакалавриат · ЕС и приравненные, действующая шкала ISEE")+" · "+year+"\nISEE ≤ €26,000 → €146–366\n€26,000.01–86,999.99 → €367–2,384\n"+t("Above €87,000 or no ISEE","€87,000 dan yuqori yoki ISEE yo‘q","Выше €87 000 или без ISEE")+" → €2,384\nOpera Universitaria → €16\n\n"+t("2027/28 · Non-EU abroad, three English tracks below. Citizenship country’s World Bank income group on 1 July determines annual tuition.","2027/28 · Quyidagi uch inglizcha dastur, YIdan tashqarida yashovchilar. Yillik to‘lov fuqarolik davlatining Jahon banki bo‘yicha 1-iyuldagi daromad guruhiga bog‘liq.","2027/28 · Три англоязычные программы ниже, для граждан вне ЕС за рубежом. Годовая плата по группе дохода страны гражданства на 1 июля по Всемирному банку.")+"\n"+t("Low €400 · Lower middle €1,000 · Upper middle €2,500 · High €5,500","Past €400 · Quyi o‘rta €1,000 · Yuqori o‘rta €2,500 · Yuqori €5,500","Низкий €400 · Ниже среднего €1 000 · Выше среднего €2 500 · Высокий €5 500"));
-    write("programDetails","2027/28 · Bachelor · English B2\nCEILS · EU · 08.03.2027 / 09.04–04.05.2027 · "+t("Test","Imtihon","Экзамен")+" €35 · 23.03 / 14.05\nCEILS · Non-EU · 14.01–08.03.2027 · €35 · 23.03.2027\n\nComputer Science · Non-EU · 14.01–02.04.2027\nInformation Engineering · Non-EU · 14.01–02.04.2027\nCEnT-S · €55 · ≤ 31.03.2027\n\n"+t("Non-EU abroad: submit the school diploma by 31 July 2027, turn 18 by 30 September. After admission pay €80 to confirm your place (non-refundable).","YIdan tashqaridagi talabalar uchun attestat 31.07.2027 gacha, 30.09.2027 gacha 18 yosh. Qabuldan keyin joyni tasdiqlash uchun €80, qaytarilmaydi.","Для поступающих из-за пределов ЕС аттестат до 31.07.2027, 18 лет до 30.09.2027. После поступления подтверждение места стоит €80 без возврата."));
+    write("tuition",t("Bachelor’s · EU and equivalent, current ISEE scale","Bakalavr · YI va tenglashtirilganlar, joriy ISEE","Бакалавриат · ЕС и приравненные, действующая шкала ISEE")+" · "+year+"\nISEE ≤ €26,000 → €146–366\n€26,000.01–86,999.99 → €367–2,384\n"+t("Above €87,000 or no ISEE","€87,000 dan yuqori yoki ISEE yo‘q","Выше €87 000 или без ISEE")+" → €2,384\nOpera Universitaria → €16\n\n"+t("2027/28 · Non-EU abroad, CEILS, Computer Science and Information Engineering. Citizenship country’s World Bank income group on 1 July determines annual tuition.","2027/28 · CEILS, Computer Science, Information Engineering, YIdan tashqarida yashovchilar. Yillik to‘lov fuqarolik davlatining Jahon banki bo‘yicha 1-iyuldagi daromad guruhiga bog‘liq.","2027/28 · CEILS, Computer Science и Information Engineering, для граждан вне ЕС за рубежом. Годовая плата по группе дохода страны гражданства на 1 июля по Всемирному банку.")+"\n"+t("Low €400 · Lower middle €1,000 · Upper middle €2,500 · High €5,500","Past €400 · Quyi o‘rta €1,000 · Yuqori o‘rta €2,500 · Yuqori €5,500","Низкий €400 · Ниже среднего €1 000 · Выше среднего €2 500 · Высокий €5 500"));
+    write("programDetails","2027/28 · Bachelor · English B2\nCEILS · EU · 08.03.2027 / 09.04–04.05.2027 · "+t("Test","Imtihon","Экзамен")+" €35 · 23.03 / 14.05\nCEILS · Non-EU · 14.01–08.03.2027 · €35 · 23.03.2027\n\nComputer Science · Non-EU · 14.01–02.04.2027\nInformation Engineering · Non-EU · 14.01–02.04.2027\nCEnT-S · €55 · ≤ 31.03.2027\n\n"+t("Non-EU abroad: obtain the school diploma by 31 July 2027, turn 18 by 30 September. After admission pay €80 to confirm your place (non-refundable).","YIdan tashqaridagi talabalar uchun attestat 31.07.2027 gacha, 30.09.2027 gacha 18 yosh. Qabuldan keyin joyni tasdiqlash uchun €80, qaytarilmaydi.","Для поступающих из-за пределов ЕС аттестат до 31.07.2027, 18 лет до 30.09.2027. После поступления подтверждение места стоит €80 без возврата."));
     link("programDetails","CEILS · EU",lawEU);link("programDetails","CEILS · Non-EU",law);link("programDetails","Computer Science + Information Engineering · Non-EU",cs);
-    write("scholarships",t("Non-EU abroad · Apply through the degree call above. Top-ranked candidates with 70/100 or more compete for limited scholarships. At 90/100 tuition is waived for the first year. Results by 2 April for CEILS and 19 April for the two computing tracks.","YIdan tashqaridagi talabalar dasturga ariza beradi. Reytingda yuqori o‘rin va kamida 70/100 ball cheklangan stipendiyaga tanlov beradi. 90/100 dan birinchi yil kontrakti bekor qilinadi. Natijalar CEILS uchun 2-aprelgacha, qolgan ikki yo‘nalishda 19-aprelgacha.","Кандидаты из-за пределов ЕС участвуют через заявку на программу. На ограниченные стипендии претендуют лидеры рейтинга с 70/100 и выше. От 90/100 обучение в первый год бесплатно. Результаты CEILS до 2 апреля, по двум техническим программам до 19 апреля."));
+    write("scholarships",t("Non-EU abroad · Apply through the degree call below. Top-ranked candidates with 70/100 or more compete for limited scholarships. At 90/100 tuition is waived for the first year. Results by 2 April for CEILS and 19 April for the two computing tracks.","YIdan tashqaridagi talabalar dasturga ariza beradi. Reytingda yuqori o‘rin va kamida 70/100 ball cheklangan stipendiyaga tanlov beradi. 90/100 dan birinchi yil kontrakti bekor qilinadi. Natijalar CEILS uchun 2-aprelgacha, qolgan ikki yo‘nalishda 19-aprelgacha.","Кандидаты из-за пределов ЕС участвуют через заявку на программу. На ограниченные стипендии претендуют лидеры рейтинга с 70/100 и выше. От 90/100 обучение в первый год бесплатно. Результаты CEILS до 2 апреля, по двум техническим программам до 19 апреля."));
   }
   const home=validUrl(row.official_url);
   link("links",strings[12],home);
-  link("links",strings[13],r.apply||row.application_url);
+  if(r.apply||validUrl(row.application_url)!==home)link("links",strings[13],r.apply||row.application_url);
   link("programs",offer,r.program||row.program_url);
   if(el("tuition").textContent)link("tuition",fees,r.fee||row.fee_url);
   else if(row.fee_url&&validUrl(row.fee_url)!==home){panel("tuition").hidden=false;link("tuition",fees,row.fee_url)}
