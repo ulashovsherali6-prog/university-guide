@@ -290,6 +290,12 @@ const guideEvidence = [
  },
  {
   "name": "RPTU University Kaiserslautern-Landau",
+  "entrySource": "https://applymsc.cs.rptu.de/english_proficiency/",
+  "entry": [
+   "M.Sc. Computer Science · A relevant bachelor’s degree in Computer Science, Applied Computer Science or an equivalent field is required. English proof: IELTS 6.5 or TOEFL iBT 81; listed-country exemptions apply. German A1 must be demonstrated during the first year (or Goethe A2). Foreign-qualification assessment fee: €60; exemptions apply.",
+   "M.Sc. Computer Science · Kompyuter fanlari, amaliy informatika yoki teng yo‘nalishdagi bakalavr diplomi kerak. Ingliz tili isboti: IELTS 6.5 yoki TOEFL iBT 81; ayrim davlatlar uchun imtiyoz bor. Birinchi yil ichida nemis tili A1 (yoki Goethe A2) isbotlanadi. Xorijiy diplomni baholash to‘lovi €60; imtiyozlar bor.",
+   "M.Sc. Computer Science · Требуется степень бакалавра по информатике, прикладной информатике или эквивалентной области. Подтверждение английского: IELTS 6.5 или TOEFL iBT 81; для некоторых стран действует освобождение. В течение первого года нужно подтвердить немецкий A1 (или Goethe A2). Сбор за оценку иностранного диплома — €60; возможны освобождения."
+  ],
   "sem": [
    381.8,
    "https://rptu.de/en/studies/during-studies/re-registration",
@@ -338,6 +344,12 @@ const guideEvidence = [
  {
   "name": "Technical University of Munich",
   "fee": "https://www.tum.de/en/studies/fees/tuition",
+  "entrySource": "https://www.tum.de/en/studies/application/application-info-portal/admission-requirements/language-certificates",
+  "entry": [
+   "B.Sc. Informatics · German-taught. Submit a higher-education entrance qualification, proof of German, résumé and passport through TUMonline; international school credentials generally need a uni-assist VPD. Selection includes a two-stage aptitude assessment using school grades and subject grades; some applicants take a written test. English is checked within the assessment; no IELTS minimum is listed for this program.",
+   "B.Sc. Informatika · Nemis tilida. TUMonline orqali oliy ta’limga kirish huquqini beruvchi hujjat, nemis tili isboti, rezyume va pasport topshiriladi; xorijiy maktab hujjatlari uchun odatda uni-assist VPD kerak. Tanlov ikki bosqichli layoqat baholashidan iborat: maktab va fan baholari ko‘riladi, ayrim abituriyentlar yozma test topshiradi. Ingliz tili shu baholashda tekshiriladi; dastur uchun IELTS minimumi ko‘rsatilmagan.",
+   "Бакалавриат Informatics · обучение на немецком. Через TUMonline подаются документ о праве на высшее образование, подтверждение немецкого, резюме и паспорт; для иностранных школьных документов обычно требуется VPD через uni-assist. Отбор включает двухэтапную оценку пригодности по школьным и профильным оценкам; часть абитуриентов приглашена на письменный тест. Английский оценивается в рамках отбора; минимальный IELTS для программы не указан."
+  ],
   "aid": [
    "",
    "https://www.tum.de/en/studies/fees-and-financial-aid/scholarships/tum-scholarships/deutschlandstipendium/application/"
@@ -1398,6 +1410,10 @@ function renderEvidence(row, language, h, strings, validUrl) {
     case 77:write("deadline",t("Open admission master’s, foreign qualification","Ochiq qabul, magistratura, xorijiy diplom","Свободный приём в магистратуру, иностранный диплом")+"\nEU + Non-EU · 10.12.2026–05.02.2027 · 15.02–09.04.2027\n"+t("EU and equivalent residents in Italy","YI va Italiyadagi tenglashtirilgan rezidentlar","ЕС и приравненные резиденты Италии")+" · 14.06–31.08.2027");break;
     case 78:write("deadline","DIGISOC · 28.02.2027 · 14:00");write("tuition","DIGISOC · EU + Non-EU · €2,000 "+year+"\nUNINA · €167.50 + €16 (2026/27)\nUIBK · €26.20 "+term+" (2026/27) · Lusófona ≈ €45");break;
     case 80:write("tuition","2026/27 · "+first+" €880.04");write("deadline","MSc · "+t("Foreign degree, general call","Xorijiy diplom, umumiy qabul","Иностранный диплом, общий конкурс")+" · 28.01.2027 · 23:59 CET\n"+t("Additional EEA round and qualifying residents","YIH va tegishli rezidentlar uchun qo‘shimcha qabul","Дополнительный набор для ЕЭЗ и соответствующих резидентов")+" · 01.03–18.03.2027");break;
+  }
+  if(r.entry){
+    write("entryRequirements",r.entry[({en:0,uz:1,ru:2})[language]||0]);
+    link("entryRequirements",source,r.entrySource||r.program||r.apply);
   }
   if(r.tr){
     const [history,rank,law,cs,lawEU,lang]=r.tr;
