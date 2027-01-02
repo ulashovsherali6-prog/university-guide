@@ -162,7 +162,10 @@
     .university-card{transition:box-shadow .2s,transform .2s}.university-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px #15345b1b}
 
   </style>
-</head>
+<style>
+.university-card .card-subjects{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 8px}
+.university-card .card-cost{font-size:14px;line-height:1.45;margin:4px 0;color:#174d77;font-weight:600;overflow-wrap:anywhere}
+</style></head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html" data-i18n="brand">University Guide</a>
@@ -648,13 +651,14 @@
         return;
       }
 
+      const cardFacts={"Bauhaus-Universität Weimar":[0,"MA Media Ecologies",null,"MA Media Ecologies"],"Bielefeld University":[1,"*",null,null],"Brandenburg University of Technology Cottbus-Senftenberg":[2,"BSc Landnutzung und Wasserbewirtschaftung",null,"BSc Landnutzung und Wasserbewirtschaftung"],"Chemnitz University of Technology":[3,"*",[341.4,"S27"],null],"Clausthal University of Technology":[4,null,[242,null],null],"European University Viadrina":[5,"BSc Internationale Betriebswirtschaftslehre",[402.8,"S27"],"BSc Internationale Betriebswirtschaftslehre"],"Flensburg University of Applied Sciences":[6,null,[392,"W26"],null],"Frankfurt University of Applied Sciences":[7,"*",null,null],"Free University of Berlin":[8,"MA Interdisciplinary Latin American Studies",[376.8,"S27"],"MA Interdisciplinary Latin American Studies"],"Friedrich Schiller University Jena":[9,"*",[338.05,"S27"],null],"Friedrich-Alexander University Erlangen-Nürnberg":[10,null,null,null],"Goethe University Frankfurt":[11,"MSc Management Science",[409.3,"S27"],"MSc Management Science"],"HafenCity University Hamburg":[12,null,[399,"W26"],null],"Hamburg University of Technology":[13,"*",null,null],"Heidelberg University":[14,"BW",[187.5,null],null],"Humboldt University of Berlin":[15,"MSc Science of Materials",null,"MSc Science of Materials"],"Ilmenau University of Technology":[16,"*",null,null],"Johannes Gutenberg University Mainz":[17,"MA Turkologie",[366.9,"S27"],"MA Turkologie"],"Karlsruhe Institute of Technology":[18,"BW",null,null],"Kiel University":[19,"MSc Electrical and Information Engineering",[403,"S27"],"MSc Electrical and Information Engineering"],"Leibniz University Hannover":[20,"MSc AI-driven Mechatronics and Robotics",[478.16,"S27"],"MSc AI-driven Mechatronics and Robotics"],"Leipzig University of Applied Sciences (HTWK Leipzig)":[21,"Bachelor",[333.6,"S27"],"Bachelor"],"Ludwig Maximilian University (LMU) Munich":[22,"MSc Economics",null,"MSc Economics"],"Martin Luther University Halle-Wittenberg":[23,"MA Anglo-American Literature, Language and Culture",[336.8,"S27"],"MA Anglo-American Literature, Language and Culture"],"Osnabrück University":[24,null,null,"MSc Economics"],"Otto von Guericke University Magdeburg":[25,"~",[329.3,"S27"],"Digital Engineering"],"Paderborn University":[26,"Computer Science",[352.9,"S27"],"Computer Science"],"RPTU University Kaiserslautern-Landau":[27,null,null,"MSc Computer Science"],"Ruhr University Bochum":[28,"Computational Engineering",null,"Computational Engineering"],"RWTH Aachen University":[29,"MSc HCIS",null,"MSc HCIS"],"Saarland University":[30,"BSc Digital Management",null,"MSc Computer Science"],"Technical University of Munich":[31,null,null,null],"Trier University":[32,null,[393.8,"W26"],null],"TU Bergakademie Freiberg":[33,"*",null,null],"TU Berlin":[34,"*",null,null],"TU Braunschweig":[35,"Quantum Technologies in Electrical and Computer Engineering",[473.36,"S27"],"Quantum Technologies in Electrical and Computer Engineering"],"TU Darmstadt":[36,"MSc Information and Communication Engineering",null,"MSc Information and Communication Engineering"],"TU Dortmund University":[37,"Statistics",null,"Statistics"],"TU Dresden":[38,"MA LiKWa",null,"MA LiKWa"],"Ulm University":[39,"BW",[192,"S27"],null],"University of Augsburg":[40,"MSc Data Science",[185.25,"S27"],"MSc Data Science"],"University of Bamberg":[41,"MSc International Software Systems Science",[123.22,null],"MSc International Software Systems Science"],"University of Bayreuth":[42,"*",[172,"S27"],null],"University of Bonn":[43,"MSc Agricultural and Food Economics",[380.81,"S27"],"MSc Agricultural and Food Economics"],"University of Bremen":[44,"MA Digital Media and Society",[423.4,"S27"],"MA Digital Media and Society"],"University of Cologne":[45,"MSc International Management (CEMS)",[355.65,"S27"],"MSc International Management (CEMS)"],"University of Duisburg-Essen":[46,"*",[367.8,"S27"],null],"University of Düsseldorf":[47,"MSc Translational Neuroscience",null,"MSc Translational Neuroscience"],"University of Erfurt":[48,"*",[357.8,"S27"],null],"University of Freiburg":[49,"BW",[190,null],"MSc Computer Science"],"University of Goettingen":[50,"*",null,"MSc Applied Computer Science"],"University of Greifswald":[51,"MSc Earth Sciences",null,"MSc Earth Sciences"],"University of Hamburg":[52,"MSc Integrated Climate System Sciences",null,"MSc Integrated Climate System Sciences"],"University of Hildesheim":[53,"MSc Future Analytics: AI & Audio Worlds",null,"MSc Future Analytics: AI & Audio Worlds"],"University of Hohenheim":[54,"BW",[174.5,"S27"],"MSc Information Systems"],"University of Koblenz":[55,"Mathematics & Natural Sciences",null,"Mathematics & Natural Sciences"],"University of Konstanz":[56,"BW",null,null],"University of Leipzig":[57,"MSc Quantitative Economics for Sustainability",[332.3,"S27"],"MSc Quantitative Economics for Sustainability"],"University of Lübeck":[58,"MSc IT Security",[400.6,"S27"],"MSc Computer Science"],"University of Mannheim":[59,"BW",null,null],"University of Münster":[60,"*",[370.86,"S27"],null],"University of Oldenburg":[61,"BSc Physics",null,"BSc Physics"],"University of Passau":[62,"MSc Computer Science",[134,"S27"],"MSc Computer Science"],"University of Potsdam":[63,"MA/MSc (consecutive)",null,"MA/MSc (consecutive)"],"University of Regensburg":[64,"*",[215,"S27"],null],"University of Rostock":[65,"*",[356,"S27"],null],"University of Siegen":[66,"MSc Computer Science",null,"MSc Computer Science"],"University of Stuttgart":[67,"BW",null,"MSc Computer Science"],"University of Tübingen":[68,"BW",[194.8,"S27"],"Master Computer Science"],"University of Wuppertal":[69,"MSc Computer Science",[350.3,"S27"],"MSc Computer Science"],"University of Würzburg":[70,"*",[187.8,"S27"],null],"University of Bologna":[71,null,null,null],"Sapienza University of Rome":[72,null,null,null],"University of Padua":[73,null,null,null],"University of Milan":[74,null,null,null],"University of Pisa":[75,null,null,null],"University of Turin":[76,null,null,null],"University of Florence":[77,null,null,null],"University of Naples Federico II":[78,null,null,null],"University of Trento":[79,null,null,null],"Politecnico di Milano":[80,null,null,null]};
       for (const university of universities) {
         const card = document.createElement("article");
         card.className = "university-card";
 
         const title = document.createElement("h3");
         const link = document.createElement("a");
-        link.href = "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city) + "&lang=" + encodeURIComponent(currentLanguage) + "&v=20270102e";
+        link.href = "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city) + "&lang=" + encodeURIComponent(currentLanguage) + "&v=20270102f";
         link.textContent = university.name;
         link.className = "university-profile-link";
         link.target = "_blank";
@@ -673,23 +677,61 @@
         const location = document.createElement("p");
         location.className = "location";
         location.textContent = [university.city, university.region, university.country].filter(Boolean).map(value=>window.universityCatalog?.place(value,currentLanguage) ?? value).join(", ");
-        const description = document.createElement("p");
-        description.className = "description";
-        description.textContent = (university.isItalyListing ? italianText(university,"description",currentLanguage) : (window.universityCatalog?.text("description",university.description,currentLanguage) ?? university.description)) || "";
-        const programs = document.createElement("p");
-        programs.className = "description";
-        programs.textContent = university.programs ? t("programsDetail") + ": " + (university.isItalyListing ? italianText(university,"programs",currentLanguage) : (window.universityCatalog?.text("programs",university.programs,currentLanguage) ?? university.programs)) : "";
+        const pick=(en,uz,ru)=>({en,uz,ru}[currentLanguage]||en);
+        const entry=cardFacts[university.name];
+        const [code,zero,sem,example]=entry||[];
+        const term=pick("semester","semestr","семестр"), year=pick("year","yil","год");
+        const charge=pick("Semester fee","Semestr yig‘imi","Семестровый взнос"),initial=pick("First instalment","Birinchi to‘lov","Первый взнос");
+        let preview=university.isItalyListing?italianText(university,"programs",currentLanguage):(window.universityCatalog?.text("programs",university.programs,currentLanguage)??university.programs);
+        if(code===79){
+          preview=pick("Law · Computer Science · Information Engineering","Huquq · Informatika · Axborot muhandisligi","Право · Информатика · Информационная инженерия");
+          if(!headingRow.querySelector(".university-ranking")){
+            const badge=document.createElement("span");badge.className="university-ranking";badge.textContent="QS 2027 #438";headingRow.append(badge);
+          }
+        }
+        if(code===31)preview=pick("Informatics · Engineering · Life Sciences","Informatika · Muhandislik · Biologiya","Информатика · Инженерия · Биология");
+        const programs=document.createElement("p");
+        programs.className="description card-subjects";
+        const subject=String(preview||example||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean).slice(0,3).join(" · ");
+        programs.textContent=subject?t("programsDetail")+" · "+subject:"";
+        const tuition=document.createElement("p");
+        tuition.className="card-cost";
+        const fixed=pick("Fixed fee","Qat’iy yig‘im","Фиксированный сбор");
+        const amount={
+          10:"Non-EU · BA/BSc €1,000–3,000 / "+term+" · 2027",
+          31:"BSc Informatics · EU €0 · Non-EU €3,400 / "+term+" · 2027/28",
+          71:fixed+" €157.04 + "+t("tuitionDetail")+" · 2026/27",
+          72:pick("International bands","Xalqaro tariflar","Международные тарифы")+" €300–1,500 / "+year+" · 2026/27",
+          73:initial+" €208 · 2026/27",
+          74:initial+" €146 · 2026/27",
+          75:t("tuitionDetail")+" ≤ €2,900 / "+year+" · 2026/27",
+          76:initial+" €156 · 2026/27",
+          77:pick("Open master’s · apply by 5 Feb 2027 (round 1)","Ochiq magistratura · 1-bosqich 05.02.2027 gacha","Открытая магистратура · 1-й этап до 05.02.2027"),
+          78:"DIGISOC · €2,000 / "+year+" · 2027/28",
+          79:pick("CEILS · Non-EU abroad","CEILS · YI tashqarisidan","CEILS · вне ЕС из-за рубежа")+" €400–5,500 / "+year+" · 2027/28",
+          80:initial+" €880.04 · 2026/27"
+        }[code];
+        const summary=amount||(zero==="BW"?"EU/EEA €0 · Non-EU/EEA €1,500 / "+term:zero?((zero==="*"||zero==="~")?pick("Standard tuition","Standart kontrakt","Базовая плата"):zero)+" · €0 / "+term:"");
+        tuition.textContent=summary;
+        card.append(headingRow,location);
+        if(subject)card.append(programs);
+        if(summary)card.append(tuition);
+        if(sem||code===31){
+          const contribution=document.createElement("p");
+          contribution.className="card-cost";
+          contribution.textContent=charge+" · €"+(sem?sem[0]:97).toFixed(2)+(sem?.[1]==="S27"?pick(" · Summer 2027"," · Yoz 2027"," · Лето 2027"):sem?.[1]==="W26"?pick(" · Winter 2026/27"," · Qish 2026/27"," · Зима 2026/27"):code===31?" · BSc Informatics":"");
+          card.append(contribution);
+        }
+        if(code===24){
+          tuition.textContent=pick("MSc Economics · foreign degree · 15 June (winter)","MSc Economics · xorijiy diplom · 15-iyun (qish)","MSc Economics · иностранный диплом · 15 июня (зима)");
+          card.append(tuition);
+        }
         const more = document.createElement("a");
         more.href = link.href;
         more.className = "profile-button";
         more.target = "_blank";
         more.rel = "noopener noreferrer";
         more.textContent = t("viewDetails");
-        const tuition = document.createElement("p");
-        tuition.className = "university-tuition";
-        tuition.textContent = t("tuitionDetail") + ": " + ((university.isItalyListing ? italianText(university,"tuition",currentLanguage) : (window.universityCatalog?.text("tuition",university.tuition,currentLanguage) ?? university.tuition)) || t("notProvided"));
-        card.append(headingRow, location);
-        if (/^.{1,65}$/.test(tuition.textContent) && /€/.test(tuition.textContent) && !/varies|depends|o‘zgar|зависит/i.test(tuition.textContent)) card.append(tuition);
         card.append(more);
         results.append(card);
       }
