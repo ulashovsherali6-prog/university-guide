@@ -654,7 +654,7 @@
 
         const title = document.createElement("h3");
         const link = document.createElement("a");
-        link.href = "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city) + "&lang=" + encodeURIComponent(currentLanguage) + "&v=20270102b";
+        link.href = "university.html?name=" + encodeURIComponent(university.name) + "&city=" + encodeURIComponent(university.city) + "&lang=" + encodeURIComponent(currentLanguage) + "&v=20270102e";
         link.textContent = university.name;
         link.className = "university-profile-link";
         link.target = "_blank";
@@ -688,7 +688,8 @@
         const tuition = document.createElement("p");
         tuition.className = "university-tuition";
         tuition.textContent = t("tuitionDetail") + ": " + ((university.isItalyListing ? italianText(university,"tuition",currentLanguage) : (window.universityCatalog?.text("tuition",university.tuition,currentLanguage) ?? university.tuition)) || t("notProvided"));
-        card.append(headingRow, location, description, programs, tuition);
+        card.append(headingRow, location);
+        if (/^.{1,65}$/.test(tuition.textContent) && /€/.test(tuition.textContent) && !/varies|depends|o‘zgar|зависит/i.test(tuition.textContent)) card.append(tuition);
         card.append(more);
         results.append(card);
       }
