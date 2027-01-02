@@ -958,7 +958,12 @@ const guideEvidence = [
  },
  {
   "name": "University of Bamberg",
-  "zero": "MSc International Software Systems Science",
+  "entrySource": "https://studium.wiai.uni-bamberg.de/en/isosysc.html",
+  "entry": [
+   "M.Sc. International Software Systems Science · A 6-semester, 180-ECTS degree. Grade 2.7 or better in the same field, or 2.0 or better in a related CS degree with at least 115 matching ECTS (specified mathematics/theory, programming/software, systems and further CS). IELTS 6.5 or TOEFL iBT 90; tests max. 2 years old. Some applicants need GRE/GATE; APS applies to degrees from China, India or Vietnam. German A1 is due by the end of semester 2.",
+   "M.Sc. International Software Systems Science · Kamida 6 semestr va 180 ECTS oliy ma’lumot. Shu yo‘nalishda baho 2.7 yoki yaxshiroq; yaqin IT yo‘nalishida 2.0 yoki yaxshiroq va mos fanlardan kamida 115 ECTS (matematika/nazariya, dasturlash/dasturiy ta’minot, tizimlar va qo‘shimcha IT). IELTS 6.5 yoki TOEFL iBT 90; test 2 yildan eski bo‘lmasin. Ayrimlarga GRE/GATE, Xitoy, Hindiston yoki Vyetnam diplomiga APS kerak. Nemis tili A1 2-semestr oxirigacha topshiriladi.",
+   "M.Sc. International Software Systems Science · Диплом не менее 6 семестров и 180 ECTS. Оценка 2,7 или лучше по той же специальности либо 2,0 или лучше по смежной ИТ-специальности и минимум 115 подходящих ECTS (математика/теория, программирование/ПО, системы и дополнительные ИТ-дисциплины). IELTS 6,5 или TOEFL iBT 90; сертификат не старше 2 лет. Некоторым требуется GRE/GATE; для дипломов из Китая, Индии или Вьетнама — APS. Немецкий A1 нужно подтвердить к концу 2-го семестра."
+  ],  "zero": "MSc International Software Systems Science",
   "fee": "https://studium.wiai.uni-bamberg.de/en/isosysc.html",
   "sem": [
    123.22,
@@ -986,7 +991,12 @@ const guideEvidence = [
  },
  {
   "name": "University of Bonn",
-  "zero": "MSc Agricultural and Food Economics",
+  "entrySource": "https://www.ilr1.uni-bonn.de/afeco/en/application",
+  "entry": [
+   "M.Sc. Agricultural and Food Economics (AFECO) · B.Sc. or equivalent in agribusiness, agricultural economics, food/household economics, economics, business or a similar subject; grade 2.5 or better; at least 42 ECTS in economics/business, including 5 ECTS microeconomics and 5 ECTS statistics. IELTS Academic 6.5, TOEFL iBT 90, Cambridge B2 or listed equivalent. Final-year students may apply after completing 83% of the bachelor’s degree.",
+   "M.Sc. Agricultural and Food Economics (AFECO) · Agribiznes, qishloq xo‘jaligi iqtisodiyoti, oziq-ovqat/uy xo‘jaligi iqtisodiyoti, iqtisodiyot, biznes yoki yaqin sohada B.Sc. yoki teng daraja; baho kamida 2.5; iqtisodiyot/biznesdan kamida 42 ECTS, jumladan mikroiqtisodiyotdan 5 va statistikadan 5 ECTS. IELTS Academic 6.5, TOEFL iBT 90, Cambridge B2 yoki ruxsat etilgan teng sertifikat. Bitiruvchi kurs talabalari bakalavrning 83 foizini tugatgach ariza berishi mumkin.",
+   "M.Sc. Agricultural and Food Economics (AFECO) · Степень бакалавра или эквивалент по агробизнесу, аграрной экономике, экономике питания/домашнего хозяйства, экономике, бизнесу или близкой области; оценка не хуже 2,5; минимум 42 ECTS по экономике/бизнесу, включая 5 ECTS по микроэкономике и 5 по статистике. IELTS Academic 6,5, TOEFL iBT 90, Cambridge B2 или признанный эквивалент. Студенты выпускного курса могут подать заявку после выполнения 83% бакалаврской программы."
+  ],  "zero": "MSc Agricultural and Food Economics",
   "fee": "https://www.ilr1.uni-bonn.de/afeco/en",
   "sem": [
    380.81,
@@ -997,7 +1007,12 @@ const guideEvidence = [
  },
  {
   "name": "University of Bremen",
-  "zero": "MA Digital Media and Society",
+  "entrySource": "https://zemki.uni-bremen.de/en/studies/m-a-digital-media-and-society/",
+  "entry": [
+   "M.A. Digital Media and Society · A relevant bachelor’s degree (normally 180 ECTS) in Communication/Media Studies, Cultural Studies, Digital Media or a closely related field; at least 40 ECTS in relevant media, communication, social science or research-methods subjects; overall grade 2.3 or better. English CEFR C1, or prior qualification/degree fully taught in English. Submit an English motivation letter (max. 2 pages). Applicants still studying need at least 130 ECTS by the deadline.",
+   "M.A. Digital Media and Society · Aloqa/media tadqiqotlari, madaniyatshunoslik, Digital Media yoki yaqin sohada bakalavr (odatda 180 ECTS); media, aloqa, ijtimoiy fanlar yoki tadqiqot metodlaridan kamida 40 ECTS; umumiy baho kamida 2.3. Ingliz tili CEFR C1 yoki oldingi kirish hujjati/diplom to‘liq ingliz tilida o‘qilgan bo‘lishi kerak. Inglizcha motivatsiya xati (ko‘pi bilan 2 bet) topshiriladi. Hali o‘qiyotganlar muddatgacha kamida 130 ECTSga ega bo‘lishi kerak.",
+   "M.A. Digital Media and Society · Диплом бакалавра (обычно 180 ECTS) по коммуникации/медиа, культурологии, Digital Media или близкой специальности; минимум 40 ECTS по медиа, коммуникации, социальным наукам или методам исследования; итоговая оценка не хуже 2,3. Английский CEFR C1 либо предыдущий документ о поступлении/диплом полностью на английском. Требуется мотивационное письмо на английском (до 2 страниц). Студенты, ещё обучающиеся, должны иметь минимум 130 ECTS к сроку подачи."
+  ],  "zero": "MA Digital Media and Society",
   "fee": "https://zemki.uni-bremen.de/wp-content/uploads/2026/03/DMS-flyer-03-2026.pdf#page=5",
   "sem": [
    423.4,
