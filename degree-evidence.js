@@ -326,7 +326,12 @@ const guideEvidence = [
  },
  {
   "name": "RWTH Aachen University",
-  "zero": "MSc HCIS",
+  "entrySource": "https://sc.informatik.rwth-aachen.de/en/studium/master/master-hcis/hcis-application-for-admission/",
+  "entry": [
+   "M.Sc. Human-Centered Intelligent Systems (HCIS) · A first degree in Computer Science or a closely related field is required. GRE General Test: quantitative above the 75th percentile, verbal above the 15th percentile, analytical writing at least 3.5. GRE exemption: EU/EEA citizens and applicants who completed secondary school in Germany. An English certificate is required; this program page does not specify one universal IELTS minimum. The department recommends, but does not require, a 65% CGPA.",
+   "M.Sc. Human-Centered Intelligent Systems (HCIS) · Kompyuter fanlari yoki yaqin sohada birinchi oliy ma’lumot talab qilinadi. GRE General: quantitative 75-persentildan yuqori, verbal 15-persentildan yuqori, analytical writing kamida 3.5. YI/YIH fuqarolari va Germaniyada o‘rta ta’lim olganlar GREdan ozod. Ingliz tili sertifikati kerak; dastur sahifasida yagona IELTS minimumi belgilanmagan. Kafedra 65% CGPAni tavsiya qiladi, lekin bu majburiy emas.",
+   "M.Sc. Human-Centered Intelligent Systems (HCIS) · Требуется первое высшее образование по информатике или близкой специальности. GRE General: quantitative выше 75-го процентиля, verbal выше 15-го, analytical writing не ниже 3,5. Освобождение от GRE: граждане ЕС/ЕЭЗ и окончившие среднюю школу в Германии. Требуется сертификат английского; страница программы не задаёт единого минимума IELTS. Кафедра рекомендует CGPA 65%, но это не обязательное условие."
+  ],  "zero": "MSc HCIS",
   "fee": "https://sc.informatik.rwth-aachen.de/en/studium/master/master-hcis/hcis-frequently-asked-questions-faq/"
  },
  {
@@ -1043,7 +1048,12 @@ const guideEvidence = [
  },
  {
   "name": "University of Freiburg",
-  "bw": true,
+  "entrySource": "https://www.tf.uni-freiburg.de/en/study-programs/computer-science/m-sc-computer-science/",
+  "entry": [
+   "M.Sc. Computer Science · A bachelor’s degree in Computer Science or a similar subject. Language route: English C1, or German C1 plus English B2. IELTS Academic minimum 7.0 is listed for the English C1 route; other certificates are accepted under the program rules.",
+   "M.Sc. Computer Science · Kompyuter fanlari yoki o‘xshash yo‘nalishda bakalavr diplomi. Til yo‘li: ingliz tili C1 yoki nemis tili C1 va ingliz tili B2. Ingliz tilidagi C1 yo‘li uchun IELTS Academic kamida 7.0; dastur qoidalaridagi boshqa sertifikatlar ham qabul qilinadi.",
+   "M.Sc. Computer Science · Степень бакалавра по информатике или смежной специальности. Вариант по языкам: английский C1 либо немецкий C1 и английский B2. Для англоязычного варианта C1 указан IELTS Academic не ниже 7,0; также принимаются другие сертификаты согласно правилам программы."
+  ],  "bw": true,
   "fee": "https://uni-freiburg.de/en/studies/during-your-studies/tuition-fees-international-students/index.html",
   "sem": [
    190,
@@ -1175,7 +1185,12 @@ const guideEvidence = [
  },
  {
   "name": "University of Passau",
-  "zero": "MSc Computer Science",
+  "entrySource": "https://www.uni-passau.de/en/msc-computer-science",
+  "entry": [
+   "M.Sc. Computer Science · A three-year or longer bachelor’s in Computer Science or a related subject with at least 110 ECTS in Computer Science; final grade 2.7 or better, or rank among the top 70% of the cohort. Submit a self-indication form and an abstract of your thesis or a research paper. Depending on module language, English and/or German B2 is required; German A1 is also required for English-only study (can be completed by the end of year 1). Passau lists IELTS 6.0 for B2.",
+   "M.Sc. Computer Science · Kamida 3 yillik Kompyuter fanlari yoki yaqin yo‘nalishdagi bakalavr; Kompyuter fanlaridan kamida 110 ECTS. Yakuniy baho 2.7 yoki undan yaxshi, yoki kursdoshlarning eng yaxshi 70 foizida bo‘lish kerak. Self-indication shakli va bitiruv ishi annotatsiyasi yoki ilmiy maqola topshiriladi. Fanlar tiliga qarab ingliz va/yoki nemis tili B2; faqat inglizcha o‘qishda ham nemis tili A1 kerak (1-kurs oxirigacha topshirish mumkin). Passau B2 uchun IELTS 6.0 ko‘rsatadi.",
+   "M.Sc. Computer Science · Степень бакалавра по информатике или смежной области продолжительностью не менее 3 лет, включая минимум 110 ECTS по информатике; итоговая оценка 2,7 или лучше либо место в верхних 70% группы. Нужны форма самооценки и аннотация дипломной работы или научная статья. В зависимости от языка модулей требуется английский и/или немецкий B2; даже при обучении только на английском нужен немецкий A1 (можно подтвердить до конца первого года). Университет указывает IELTS 6,0 для уровня B2."
+  ],  "zero": "MSc Computer Science",
   "fee": "https://www.uni-passau.de/en/msc-computer-science/faq-application-msc-computer-science",
   "sem": [
    134,
@@ -1226,7 +1241,12 @@ const guideEvidence = [
  },
  {
   "name": "University of Stuttgart",
-  "bw": true,
+  "entrySource": "https://www.f05.uni-stuttgart.de/en/cs/prospective-students/msc-computerscience",
+  "entry": [
+   "M.Sc. Computer Science (English-taught) · A bachelor’s degree (at least 6 semesters) in Computer Science, Software Engineering or a closely related subject, with qualifying subject knowledge. English CEFR C1 is required; the official program language document lists IELTS Academic 7.0. German is not required for this English-taught program.",
+   "M.Sc. Computer Science (ingliz tilida) · Kompyuter fanlari, Software Engineering yoki yaqin sohada kamida 6 semestrlik bakalavr va tegishli fanlardan yetarli bilim. Ingliz tili CEFR C1 talab qilinadi; rasmiy til hujjatida IELTS Academic 7.0 ko‘rsatilgan. Bu ingliz tilidagi dastur uchun nemis tili talab qilinmaydi.",
+   "M.Sc. Computer Science (на английском) · Степень бакалавра не менее 6 семестров по информатике, Software Engineering или смежной специальности с необходимыми профильными знаниями. Требуется английский CEFR C1; в официальном документе программы указан IELTS Academic 7,0. Для этой англоязычной программы немецкий не требуется."
+  ],  "bw": true,
   "fee": "https://www.uni-stuttgart.de/en/study/new-in-stuttgart/finances/international/",
   "dates": [
    "MSc Computer Science",
